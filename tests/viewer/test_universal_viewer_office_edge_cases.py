@@ -150,8 +150,12 @@ def test_document_search_and_zoom(tmp_path, qapp: QApplication) -> None:
     assert "1/1" in panel.search_bar.match_label.text()
 
     # Zoom in / out
-    panel._zoom_in.activated.emit()
-    panel._zoom_out.activated.emit()
+    height = panel.browser.document().size().height()
+    for _step in range(4):
+        panel.zoom_in()
+    assert panel.browser.document().size().height() > height
+    panel.reset_zoom()
+    assert panel.browser.document().size().height() == height
 
 
 def test_presentation_search_and_zoom(tmp_path, qapp: QApplication) -> None:
@@ -172,8 +176,12 @@ def test_presentation_search_and_zoom(tmp_path, qapp: QApplication) -> None:
     panel._find_text("Roadmap")
     assert "1/1" in panel.search_bar.match_label.text()
 
-    panel._zoom_in.activated.emit()
-    panel._zoom_out.activated.emit()
+    height = panel.browser.document().size().height()
+    for _step in range(4):
+        panel.zoom_in()
+    assert panel.browser.document().size().height() > height
+    panel.reset_zoom()
+    assert panel.browser.document().size().height() == height
 
 
 def test_spreadsheet_tooltips_and_status_coordinates(tmp_path, qapp: QApplication) -> None:

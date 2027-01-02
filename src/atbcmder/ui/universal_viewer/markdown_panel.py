@@ -40,6 +40,7 @@ from .base_panel import BaseViewerPanel, ViewerCapabilities
 from .code_viewer import CodeViewerWidget
 from .document_search import DocumentSearch
 from .highlighter_pygments import PygmentsHighlighter
+from .html_zoom import HtmlZoomMixin
 from .link_policy import LinkPolicy
 from .markdown_document import (
     HtmlDocumentFiller,
@@ -92,7 +93,7 @@ def _mode_button_text(preview_mode: bool) -> str:
     return tr("Preview (⌘⇧V)") if sys.platform == "darwin" else tr("Preview (Ctrl+Shift+V)")
 
 
-class MarkdownPanel(BaseViewerPanel):
+class MarkdownPanel(HtmlZoomMixin, BaseViewerPanel):
     """Rich viewer for Markdown files supporting styled HTML preview, synced split view,
     syntax-highlighted raw source, outline sidebar, and HTML/PDF export.
     """
@@ -490,29 +491,24 @@ class MarkdownPanel(BaseViewerPanel):
         return True
 
     def zoom_in(self) -> None:
-        if self._view_mode == MODE_SOURCE:
+        if self._view_mode in (MODE_SOURCE, MODE_SPLIT):
             self.source_edit.zoom_in()
-        elif self._view_mode == MODE_SPLIT:
-            self.browser.zoomIn(1)
-            self.source_edit.zoom_in()
-        else:
-            self.browser.zoomIn(1)
+        if self._view_mode != MODE_SOURCE:
+            super().zoom_in()
 
     def zoom_out(self) -> None:
-        if self._view_mode == MODE_SOURCE:
+        if self._view_mode in (MODE_SOURCE, MODE_SPLIT):
             self.source_edit.zoom_out()
-        elif self._view_mode == MODE_SPLIT:
-            self.browser.zoomOut(1)
-            self.source_edit.zoom_out()
-        else:
-            self.browser.zoomOut(1)
+        if self._view_mode != MODE_SOURCE:
+            super().zoom_out()
 
     def reset_zoom(self) -> None:
-        doc = self.browser.document()
-        font = doc.defaultFont()
-        font.setPointSize(14)
-        doc.setDefaultFont(font)
         self.source_edit.zoom_reset()
+        super().reset_zoom()
+
+    def render_zoomed(self) -> None:
+        if self._raw_content:
+            self._render_again(self._is_dark_theme())
 
     def export_html(self, output_path: str) -> bool:
         """Write self-contained rendered HTML to *output_path*."""
@@ -737,7 +733,7 @@ class MarkdownPanel(BaseViewerPanel):
         self._source_pending = True
         if self._view_mode != MODE_PREVIEW:
             self._show_pending_source()
-        self._filler.fill(loaded, lambda: self._finish_load(loaded))
+        self._filler.fill(loaded, self.zoomed, lambda: self._finish_load(loaded))
 
     def _adopt(self, loaded: LoadedMarkdown) -> None:
         self._raw_content = loaded.content
@@ -789,7 +785,7 @@ class MarkdownPanel(BaseViewerPanel):
                 else:
                     self._finish_render()
 
-            self._filler.fill(loaded, finish)
+            self._filler.fill(loaded, self.zoomed, finish)
 
         self._job.start(
             lambda ctx: render_content(content, is_dark=dark, title=title, context=ctx, filepath=filepath),

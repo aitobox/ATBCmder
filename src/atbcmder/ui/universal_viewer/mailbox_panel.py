@@ -1,7 +1,7 @@
 """MailboxPanel — the messages of an mbox file, with the selected one below."""
 from __future__ import annotations
 
-from typing import Optional
+from typing import Iterator, Optional
 
 from PySide6.QtCore import QDateTime, QLocale, Qt, QTimer
 from PySide6.QtWidgets import QSplitter, QVBoxLayout, QWidget
@@ -112,6 +112,12 @@ class MailboxPanel(StructuredPanel):
 
     def apply_palette(self, pal: ViewerPalette) -> None:
         self.messages.apply_theme()
+
+    def text_parts(self) -> Iterator[str]:
+        return self.email.text_parts()
+
+    def summary_lines(self) -> list[str]:
+        return self.email.summary_lines()
 
     def retranslate_ui(self) -> None:
         self.messages.retranslate_ui()

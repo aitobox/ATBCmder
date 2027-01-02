@@ -9,7 +9,7 @@ panels with ``hasattr``.
 from __future__ import annotations
 
 from enum import Flag, auto
-from typing import ClassVar
+from typing import ClassVar, Iterator
 
 from PySide6.QtCore import Signal
 from PySide6.QtGui import QAction, QKeyEvent
@@ -251,6 +251,18 @@ class BaseViewerPanel(QWidget):
     def get_toolbar_actions(self) -> list[QAction]:
         """Actions to inject into the shared top bar (``NATIVE_TOOLBAR``)."""
         return []
+
+    def text_parts(self) -> Iterator[str]:
+        """The text of the whole document, page by page, for copying.
+
+        Without an own text, the host copies the file itself when that is a text file.
+        """
+        return iter(())
+
+    def summary_lines(self) -> list[str]:
+        """What the panel found out about the file, as ``label: value`` lines for copying."""
+        from .fact_card import CardArea
+        return [area.as_text() for area in self.findChildren(CardArea) if area.isVisibleTo(self)]
 
     def handle_key_event(self, event: QKeyEvent) -> bool:
         """Handle a key the viewer did not consume; return True when handled."""

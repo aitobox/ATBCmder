@@ -7,7 +7,7 @@ import os
 import stat
 import sys
 import time
-from typing import Optional
+from typing import Iterator, Optional
 
 from PySide6.QtWidgets import (
     QApplication, QFileDialog, QMenu, QScrollArea,
@@ -1859,6 +1859,19 @@ class PdfPanel(BaseViewerPanel):
                 self.view_right.setZoomMode(current_zoom_mode)
 
     # ── i18n Retranslation ───────────────────────────────────────────
+
+    def text_parts(self) -> Iterator[str]:
+        for page in range(self.doc.pageCount() if self.doc else 0):
+            yield self.doc.getAllText(page).text()
+
+    def summary_lines(self) -> list[str]:
+        if not self.doc or self.doc.pageCount() <= 0:
+            return []
+        field = QPdfDocument.MetaDataField
+        facts = [
+            (tr("Title:"), self.doc.metaData(field.Title)), (tr("Author:"), self.doc.metaData(field.Author)),
+            (tr("Subject:"), self.doc.metaData(field.Subject)), (tr("Page Count:"), self.doc.pageCount())]
+        return [f"{label} {value}" for label, value in facts if value]
 
     def retranslate_ui(self) -> None:
         """Re-apply translations to all UI widgets."""

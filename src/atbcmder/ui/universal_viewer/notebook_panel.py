@@ -10,7 +10,7 @@ from __future__ import annotations
 import logging
 import os
 import stat
-from typing import Optional
+from typing import Iterator, Optional
 
 from PySide6.QtCore import QEvent, QPoint, QUrl, Qt
 from PySide6.QtGui import QImage, QKeySequence, QShortcut, QTextBlock, QTextCursor, QTextDocument
@@ -36,6 +36,7 @@ from atbcmder.ui.utils import _is_dark_mode
 from .base_panel import BaseViewerPanel, ViewerCapabilities
 from .document_search import DocumentSearch
 from .html_filler import HtmlFiller
+from .html_zoom import HtmlZoomMixin
 from .link_policy import LinkPolicy
 from .notebook_folding import NotebookFolding
 from .notebook_helpers import (
@@ -79,7 +80,7 @@ def _notebook_is_dark() -> bool:
         return False
 
 
-class NotebookPanel(BaseViewerPanel):
+class NotebookPanel(HtmlZoomMixin, BaseViewerPanel):
     """Panel providing rich offline preview for Jupyter Notebooks (.ipynb) with cell cards and outputs."""
 
     MAX_RENDER_SIZE: int = MAX_RENDER_SIZE[PanelId.NOTEBOOK]
@@ -419,7 +420,7 @@ class NotebookPanel(BaseViewerPanel):
         self._register_resources(rendered)
         self._filler.fill_slices(
             slices,
-            lambda body: f"<html><head>{css}</head><body>{body}</body></html>",
+            lambda body: self.zoomed(f"<html><head>{css}</head><body>{body}</body></html>"),
             lambda: self._finish_rendering(position),
         )
 
@@ -678,17 +679,8 @@ class NotebookPanel(BaseViewerPanel):
         except Exception as exc:
             QMessageBox.warning(self, tr("Error"), safe_tr("Failed to export notebook: %s", str(exc)))
 
-    def zoom_in(self) -> None:
-        self.browser.zoomIn(1)
-
-    def zoom_out(self) -> None:
-        self.browser.zoomOut(1)
-
-    def reset_zoom(self) -> None:
-        doc = self.browser.document()
-        font = doc.defaultFont()
-        font.setPointSize(14)
-        doc.setDefaultFont(font)
+    def render_zoomed(self) -> None:
+        self._render_current_notebook()
 
     def cleanup(self) -> None:
         self._job.cancel()
@@ -706,6 +698,13 @@ class NotebookPanel(BaseViewerPanel):
         self._last_cards_html = None
         self._outline_entries.clear()
         self._error_state = None
+
+    def text_parts(self) -> Iterator[str]:
+        for cell in self._parsed.cells if self._parsed is not None else ():  # folded cells too
+            yield cell.source
+
+    def summary_lines(self) -> list[str]:
+        return [self.stats_label.text()]
 
     def retranslate_ui(self) -> None:
         self.btn_toggle_outline.setText(tr("Outline"))

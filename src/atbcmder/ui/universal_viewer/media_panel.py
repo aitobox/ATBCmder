@@ -1681,6 +1681,14 @@ class MediaPanel(BaseViewerPanel):
         self.cleanup()
         super().closeEvent(event)
 
+    def summary_lines(self) -> list[str]:
+        if self._player is None:
+            return []
+        _short, lines = playback_facts(
+            self._player, is_video=self.is_video_mode, hardware=self._hardware_decoding(), subtitle="")
+        length = self._player.duration()
+        return [*([f"{tr('Duration')}: {format_time_ms(length)}"] if length > 0 else []), lines]
+
     def retranslate_ui(self) -> None:
         """Re-apply translations."""
         self.osd_controls.retranslate_ui()

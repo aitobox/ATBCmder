@@ -10,7 +10,7 @@ import re
 import stat
 import threading
 import zipfile
-from typing import Any, Optional
+from typing import Any, Iterator, Optional
 
 from PySide6.QtCore import QEvent, QObject, QPoint, QThreadPool, QTimer, Qt
 from PySide6.QtWidgets import (
@@ -26,13 +26,13 @@ from PySide6.QtWidgets import (
     QVBoxLayout,
     QWidget,
 )
-from PySide6.QtGui import QKeySequence, QShortcut
 
 from atbcmder.core.file_type_registry import MAX_RENDER_SIZE, PanelId
 from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.ui.utils import _is_dark_mode
 from .base_panel import BaseViewerPanel, ViewerCapabilities
 from .footer_bar import CenteredFooterBar
+from .html_zoom import HtmlZoomMixin, set_html_in_place
 from .iwork_quicklook import (
     QlmanageRunnable,
     QuickLookPreviewWidget,
@@ -661,7 +661,7 @@ def _extract_printable_text(raw_bytes: bytes) -> str:
     return "<br/>".join(lines)
 
 
-class PresentationPanel(BaseViewerPanel):
+class PresentationPanel(HtmlZoomMixin, BaseViewerPanel):
     """Viewer panel rendering PPTX, PPT, ODP, and Apple Keynote presentations."""
 
     MAX_RENDER_SIZE: int = MAX_RENDER_SIZE[PanelId.PRESENTATION]
@@ -674,7 +674,7 @@ class PresentationPanel(BaseViewerPanel):
     })
     REQUIRED_PACKAGES = ["python-pptx"]
 
-    CAPABILITIES = ViewerCapabilities.SEARCH | ViewerCapabilities.SEARCH_OPTIONS
+    CAPABILITIES = ViewerCapabilities.SEARCH | ViewerCapabilities.SEARCH_OPTIONS | ViewerCapabilities.ZOOM
 
     def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
@@ -800,14 +800,6 @@ class PresentationPanel(BaseViewerPanel):
 
         layout.addWidget(self.footer_widget)
 
-        # Zoom shortcuts scoped to this panel so embedded QuickView does not conflict
-        self._zoom_in = QShortcut(QKeySequence.StandardKey.ZoomIn, self)
-        self._zoom_in.setContext(Qt.ShortcutContext.WidgetWithChildrenShortcut)
-        self._zoom_in.activated.connect(self.browser.zoomIn)
-        self._zoom_out = QShortcut(QKeySequence.StandardKey.ZoomOut, self)
-        self._zoom_out.setContext(Qt.ShortcutContext.WidgetWithChildrenShortcut)
-        self._zoom_out.activated.connect(self.browser.zoomOut)
-
         self._apply_theme()
         self.bind_theme(self._on_theme_changed)
 
@@ -870,11 +862,15 @@ class PresentationPanel(BaseViewerPanel):
             card_html = self._slide_cards[idx - 1].replace(
                 'class="slide-card"', 'class="slide-stage-16x9"', 1
             )
-            self.browser.setHtml(f"<html><head>{css}</head><body>{card_html}</body></html>")
+            self.browser.setHtml(self.zoomed(f"<html><head>{css}</head><body>{card_html}</body></html>"))
             self._slide_start_blocks = [0] * self._total_slides
         elif self._last_body_html is not None:
-            self.browser.setHtml(f"<html><head>{css}</head><body>{self._last_body_html}</body></html>")
+            set_html_in_place(
+                self.browser, self.zoomed(f"<html><head>{css}</head><body>{self._last_body_html}</body></html>"))
             self._index_slide_anchors()
+
+    def render_zoomed(self) -> None:
+        self._render_current_view()
 
     def _toggle_outline_sidebar(self) -> None:
         self.slide_outline_list.setVisible(self.outline_btn.isChecked())
@@ -1402,7 +1398,7 @@ class PresentationPanel(BaseViewerPanel):
             self._rendered_dark = dark
             css = _build_ppt_css(dark)
             full_html = f"<html><head>{css}</head><body>{card}</body></html>"
-            self.browser.setHtml(full_html)
+            self.browser.setHtml(self.zoomed(full_html))
             self._update_footer_state(1)
         except Exception as e:
             self._error_state = ("load_error", str(e))
@@ -1439,6 +1435,9 @@ class PresentationPanel(BaseViewerPanel):
         self.total_lbl.setText("/ 1")
         self.info_lbl.setText("")
         self._update_nav_buttons()
+
+    def text_parts(self) -> Iterator[str]:
+        yield self.browser.toPlainText()
 
     def retranslate_ui(self) -> None:
         if hasattr(self, "outline_btn"):

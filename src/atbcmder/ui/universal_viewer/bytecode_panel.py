@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import os
+from typing import Iterator
 
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QSplitter, QVBoxLayout, QWidget
@@ -66,6 +67,9 @@ class BytecodePanel(StructuredPanel):
     def apply_palette(self, pal: ViewerPalette) -> None:
         self.cards.apply_palette(pal)
         self.pane.apply_palette(pal)
+
+    def text_parts(self) -> Iterator[str]:
+        yield self.pane.text()
 
     def retranslate_ui(self) -> None:
         self.pane.retranslate_ui()

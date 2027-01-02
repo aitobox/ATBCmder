@@ -1192,6 +1192,11 @@ class FontPanel(BaseViewerPanel):
         styles_str = f" • {safe_tr('Styles: %s', ', '.join(styles[:4]))}" if styles else ""
         self.font_info_label.setText(f"{ext} • {_format_size(file_size)} • {name}{styles_str}")
 
+    def summary_lines(self) -> list[str]:
+        table = self.metadata_table
+        rows = ((table.item(row, 0), table.item(row, 1)) for row in range(table.rowCount()))
+        return [f"{label.text()}: {value.text()}" for label, value in rows if label and value]
+
     def retranslate_ui(self) -> None:
         self.family_lbl.setText(tr("Family:"))
         self.style_lbl.setText(tr("Style:"))

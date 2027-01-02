@@ -15,7 +15,7 @@ from bisect import bisect_left, bisect_right
 from typing import BinaryIO, Callable, Iterator, Optional, Sequence
 
 from PySide6.QtCore import QEvent, QModelIndex, QObject, QPoint, Qt, QThreadPool, QTimer, Signal
-from PySide6.QtGui import QAction, QKeySequence, QPalette, QShortcut
+from PySide6.QtGui import QAction, QFont, QKeySequence, QPalette, QShortcut
 from PySide6.QtWidgets import (
     QApplication,
     QFileDialog,
@@ -39,6 +39,7 @@ from .base_panel import BaseViewerPanel, ViewerCapabilities
 from .column_filter_bar import ColumnFilterBar
 from .csv_model import SAMPLE_ROWS, CsvTableModel
 from .csv_rows import CsvFormat, CsvRows, index_rows
+from .html_zoom import ZOOM_STEPS
 from .iwork_quicklook import (
     QuickLookPreviewWidget,
     cleanup_temp_dir,
@@ -148,8 +149,14 @@ class SpreadsheetPanel(BaseViewerPanel):
     REQUIRED_PACKAGES = ["openpyxl"]
     MAX_SEARCH_ROWS: int = 200_000
 
-    CAPABILITIES = ViewerCapabilities.SEARCH | ViewerCapabilities.SEARCH_OPTIONS | ViewerCapabilities.EDIT_HANDOFF
+    CAPABILITIES = (
+        ViewerCapabilities.SEARCH
+        | ViewerCapabilities.SEARCH_OPTIONS
+        | ViewerCapabilities.ZOOM
+        | ViewerCapabilities.EDIT_HANDOFF
+    )
 
+    ROW_HEIGHT = 24
     #: Size cap for workbooks, which are parsed as a whole.
     MAX_WORKBOOK_SIZE: int = 50 * 1024 * 1024
     ASYNC_LOAD_THRESHOLD: int = 256 * 1024
@@ -190,6 +197,7 @@ class SpreadsheetPanel(BaseViewerPanel):
         self._show_formulas: bool = False
         self._freeze_row1: bool = False
         self._freeze_col1: bool = False
+        self._zoom_percent = 100
         self._frozen_row_view: Optional[QTableView] = None
         self._frozen_col_view: Optional[QTableView] = None
         self._load_generation: int = 0
@@ -329,7 +337,7 @@ class SpreadsheetPanel(BaseViewerPanel):
         self.table_view.horizontalHeader().setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
         self.table_view.horizontalHeader().customContextMenuRequested.connect(self._show_header_menu)
         self.table_view.verticalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Fixed)
-        self.table_view.verticalHeader().setDefaultSectionSize(24)
+        self.table_view.verticalHeader().setDefaultSectionSize(self.ROW_HEIGHT)
         self.table_view.horizontalScrollBar().valueChanged.connect(self._sync_frozen_scroll)
         self.table_view.verticalScrollBar().valueChanged.connect(self._sync_frozen_scroll)
         self.table_view.installEventFilter(self)
@@ -744,6 +752,8 @@ class SpreadsheetPanel(BaseViewerPanel):
             col_w = max(40, self.table_view.columnWidth(0))
             self._frozen_col_view.setGeometry(vp_geo.x(), vp_geo.y(), col_w + 2, vp_geo.height())
             self._frozen_col_view.setColumnWidth(0, col_w)
+            self._frozen_col_view.verticalHeader().setDefaultSectionSize(
+                self.table_view.verticalHeader().defaultSectionSize())
             self._frozen_col_view.raise_()
 
     def _sync_frozen_scroll(self, *_args: object) -> None:
@@ -1312,6 +1322,36 @@ class SpreadsheetPanel(BaseViewerPanel):
                         line[place[column]] = model.get_formula(row, column) or line[place[column]]
         return "\n".join("\t".join(lines[row]) for row in sorted(lines))
 
+    def zoom_in(self) -> None:
+        self._set_zoom(next((step for step in ZOOM_STEPS if step > self._zoom_percent), ZOOM_STEPS[-1]))
+
+    def zoom_out(self) -> None:
+        self._set_zoom(next((step for step in reversed(ZOOM_STEPS) if step < self._zoom_percent), ZOOM_STEPS[0]))
+
+    def reset_zoom(self) -> None:
+        self._set_zoom(100)
+
+    def _set_zoom(self, percent: int) -> None:
+        """Scale the text, the rows and the columns of the table."""
+        ratio, self._zoom_percent = percent / self._zoom_percent, percent
+        if ratio == 1:
+            return
+        font = QFont(self.font())
+        font.setPointSizeF(font.pointSizeF() * percent / 100)
+        header = self.table_view.horizontalHeader()
+        header.blockSignals(True)
+        try:
+            for column in range(header.count()):
+                header.resizeSection(column, max(20, round(header.sectionSize(column) * ratio)))
+        finally:
+            header.blockSignals(False)
+        for view in (self.table_view, self._frozen_row_view, self._frozen_col_view):
+            if view is not None:
+                view.setFont(font)
+        self.table_view.verticalHeader().setDefaultSectionSize(round(self.ROW_HEIGHT * percent / 100))
+        self.table_view.viewport().update()
+        self._sync_frozen_geometries()
+
     def show_search_bar(self) -> None:
         """Display bottom search bar for finding text in table cells."""
         self.search_bar.show_and_focus()
@@ -1401,6 +1441,17 @@ class SpreadsheetPanel(BaseViewerPanel):
         close_reader(self._reader)
         self._reader = None
         self._formula_cache = {}
+
+    def text_parts(self) -> Iterator[str]:
+        """The shown rows as tab-separated values; text formats are copied as they are."""
+        model = self._sheet()
+        if model is None or isinstance(model, CsvTableModel):
+            return
+        for _row, cells in model.walk_shown([range(model.rowCount())], lambda: None):
+            yield "\t".join(cells)
+
+    def summary_lines(self) -> list[str]:
+        return [self.status_label.text()]
 
     def retranslate_ui(self) -> None:
         if hasattr(self, "toggle_formulas_btn"):

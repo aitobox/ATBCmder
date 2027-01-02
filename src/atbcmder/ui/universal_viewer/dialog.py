@@ -15,9 +15,11 @@ from PySide6.QtWidgets import (
     QComboBox,
     QLineEdit,
     QMainWindow,
+    QMenu,
     QPlainTextEdit,
     QStackedWidget,
     QTextEdit,
+    QToolButton,
     QVBoxLayout,
     QWidget,
 )
@@ -25,13 +27,16 @@ from PySide6.QtWidgets import (
 from atbcmder.core.i18n import on_language_changed, safe_tr, tr
 from atbcmder.utils.shortcut_formatter import enhance_tooltip_with_dual_shortcuts
 from ..utils import get_app_icon_by_name
+from ..in_window_feedback import notify_in_window
 from ..overflow_toolbar import OverflowController
 from ..window_geometry import clamp_window_to_screen, restore_window_geometry, save_window_geometry
 from . import latency
 from .base_panel import BaseViewerPanel, ViewerCapabilities
 from .panel_pool import PanelPool, on_memory_reclaim, release_panel
 from .file_navigator import ViewerFileNavigator, is_uri, normalize_viewer_path, prefetch_file_head
+from .opposite_file import find_opposite_file
 from .panel_factory import panel_class_for_file
+from .quick_copy import QuickCopy, ViewedFile
 from .search_bar import ViewerSearchBar
 from .text_panel import TextPanel
 
@@ -103,6 +108,8 @@ class UniversalViewerDialog(QMainWindow):
         from ...core.config import Config
         cfg = Config()
         self.filepath: str = normalize_viewer_path(filepath)
+        # Where a downloaded or extracted copy comes from, and that copy.
+        self._source_uri, self._source_copy = "", ""
         self.navigator: ViewerFileNavigator = ViewerFileNavigator(
             self.filepath, file_list, wrap=bool(cfg.get("viewer", "navigator_wrap", default=False)))
         self._sync_panel_cursor = bool(cfg.get("viewer", "sync_panel_cursor", default=False))
@@ -212,6 +219,22 @@ class UniversalViewerDialog(QMainWindow):
         self.toolbar.addAction(self._action_edit)
         self.addAction(self._action_edit)  # F4 also works while the toolbar is hidden
 
+        self._quick_copy = QuickCopy(self, self._viewed_file)
+        for action in self._quick_copy.actions:
+            action.setShortcutContext(Qt.ShortcutContext.WindowShortcut)
+            self.addAction(action)
+        self._copy_menu = QMenu(self)
+        self._copy_menu.addActions(self._quick_copy.actions)
+        self._action_copy = self._make_action("edit-copy", lambda: None)
+        self._action_copy.setMenu(self._copy_menu)
+        self.toolbar.addAction(self._action_copy)
+
+        self._action_compare = self._make_action("cm_comparecontents", self.compare_with_opposite)
+        self._action_compare.setShortcut(QKeySequence("Ctrl+Shift+D"))
+        self._action_compare.setShortcutContext(Qt.ShortcutContext.WindowShortcut)
+        self.toolbar.addAction(self._action_compare)
+        self.addAction(self._action_compare)
+
         self._action_open_system = self._make_action("viewer-system", self.open_with_system)
         self.toolbar.addAction(self._action_open_system)
 
@@ -220,6 +243,8 @@ class UniversalViewerDialog(QMainWindow):
 
         # Hidden buttons collapse into a rightmost dropdown on narrow windows.
         self._toolbar_overflow = OverflowController(self.toolbar)
+        self._toolbar_overflow.widgets_recreated.connect(self._open_copy_menu_at_once)
+        self._open_copy_menu_at_once()
 
         # Close (⌘W) lives in the File menu; registered on the window so it also
         # works while the toolbar is auto-hidden in fullscreen.
@@ -237,6 +262,10 @@ class UniversalViewerDialog(QMainWindow):
         self._menu_file = bar.addMenu("")
         self._menu_file.addAction(self._action_edit)
         self._menu_file.addAction(self._action_open_system)
+        self._menu_file.addAction(self._action_compare)
+        self._menu_file.aboutToShow.connect(self._update_compare_action)
+        self._menu_file.addSeparator()
+        self._menu_file.addActions(self._quick_copy.actions)
         self._menu_file.addSeparator()
         self._menu_file.addAction(self._action_close)
 
@@ -305,6 +334,10 @@ class UniversalViewerDialog(QMainWindow):
             if isinstance(icon_name, str) and icon_name:
                 action.setIcon(get_app_icon_by_name(icon_name, 20))
         self._action_close.setText(tr("Close Window"))
+        self._action_copy.setText(tr("Copy"))
+        self._quick_copy.retranslate_ui()
+        self._action_compare.setText(tr("Compare with Opposite Panel"))
+        self._update_compare_action()
 
     def _retranslate_menus(self) -> None:
         self._menu_file.setTitle(tr("&File"))
@@ -358,12 +391,55 @@ class UniversalViewerDialog(QMainWindow):
         editor.show()
 
     # ------------------------------------------------------------------
+    # Copying and comparing
+    # ------------------------------------------------------------------
+
+    def set_source_uri(self, uri: str) -> None:
+        """The current file is a temporary copy of *uri*, which the user knows it by."""
+        self._source_uri, self._source_copy = uri, self.filepath
+        self._update_title()
+        self._update_compare_action()
+
+    @property
+    def source_path(self) -> str:
+        """Path or URI of the viewed file as the file panel shows it."""
+        return self._source_uri if self._source_uri and self._source_copy == self.filepath else self.filepath
+
+    def _viewed_file(self) -> ViewedFile:
+        return self.source_path, self.filepath, self._current_panel()
+
+    def _open_copy_menu_at_once(self) -> None:
+        button = self.toolbar.widgetForAction(self._action_copy)
+        if isinstance(button, QToolButton):
+            button.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
+
+    def _update_compare_action(self) -> None:
+        """Allow comparing while the other panel has a file to compare with; else the tooltip says why not."""
+        opposite = find_opposite_file(self.parent(), self.source_path, self.filepath)
+        self._action_compare.setEnabled(bool(opposite.path))
+        self._action_compare.setToolTip(
+            opposite.reason or f"{self._action_compare.text()}: {os.path.basename(opposite.path)}")
+
+    def compare_with_opposite(self) -> Optional[QWidget]:
+        """Show the differences between this file and the one under the other panel's cursor."""
+        opposite = find_opposite_file(self.parent(), self.source_path, self.filepath)
+        if not opposite.path:
+            notify_in_window(self, opposite.reason)
+            return None
+        from ..diff_viewer import DiffViewerDialog
+        pair = (self.filepath, opposite.path) if opposite.viewed_is_left else (opposite.path, self.filepath)
+        window = DiffViewerDialog(*pair, self)
+        window.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
+        window.show()
+        return window
+
+    # ------------------------------------------------------------------
     # Title / navigation state
     # ------------------------------------------------------------------
 
     def _update_title(self) -> None:
         """Update window title with filename and current index / total files if multiple."""
-        filename = os.path.basename(self.filepath)
+        filename = os.path.basename(self.source_path.rstrip("/"))
         if self.navigator.total_files > 1:
             idx = self.navigator.current_index + 1
             total = self.navigator.total_files
@@ -631,8 +707,10 @@ class UniversalViewerDialog(QMainWindow):
         if not self._confirm_leave_panel():
             return False
         self.filepath = normalize_viewer_path(filepath)
+        self._quick_copy.cancel()
         self._update_title()
         self._update_nav_actions()
+        self._update_compare_action()
 
         trace = self._begin_trace()
         needed_cls = self._panel_class_for_file(self.filepath)
@@ -764,6 +842,8 @@ class UniversalViewerDialog(QMainWindow):
 
     def changeEvent(self, event: QEvent) -> None:
         super().changeEvent(event)
+        if event.type() == QEvent.Type.ActivationChange and self.isActiveWindow() and hasattr(self, "_action_compare"):
+            self._update_compare_action()  # the cursor in the file panel may have moved
         if event.type() == QEvent.Type.WindowStateChange and not self.isFullScreen():
             toolbar = getattr(self, "toolbar", None)
             if toolbar is not None:

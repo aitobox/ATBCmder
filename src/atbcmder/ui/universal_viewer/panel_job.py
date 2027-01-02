@@ -115,11 +115,32 @@ class _Job(QRunnable):
             _log.debug("Dropped the result of a viewer job: its receiver is gone")
 
 
+class DaemonPool:
+    """Runs jobs that may wait for a server, in threads that never delay the end of the program.
+
+    Qt waits for the threads of its own pools when the application closes.
+    """
+
+    def __init__(self, threads: int) -> None:
+        self._free = threading.BoundedSemaphore(threads)
+
+    def start(self, job: QRunnable, _priority: int = 0) -> None:
+        threading.Thread(target=self._run, args=(job,), name="viewer-download", daemon=True).start()
+
+    def _run(self, job: QRunnable) -> None:
+        with self._free:
+            job.run()
+
+
 class PanelJobSlot(QObject):
     """Runs one job at a time and reports only the newest job's results."""
 
-    def __init__(self, parent: Optional[QObject] = None, *, priority: int = 0) -> None:
+    def __init__(
+        self, parent: Optional[QObject] = None, *, priority: int = 0,
+        pool: Optional[DaemonPool] = None,
+    ) -> None:
         super().__init__(parent)
+        self._pool = pool
         self._generation = 0
         self._priority = priority
         self._job: Optional[_Job] = None
@@ -139,7 +160,7 @@ class PanelJobSlot(QObject):
         on_error: Optional[Callable[[Exception], None]] = None,
         on_partial: Optional[Callable[[Any], None]] = None,
     ) -> None:
-        """Run *work* on the global pool, replacing any job still in flight."""
+        """Run *work* on the pool (Qt's global one by default), replacing any job still in flight."""
         self.cancel()
         job = _Job(self._generation, work)
         self._job = job
@@ -148,7 +169,7 @@ class PanelJobSlot(QObject):
         job.signals.partial.connect(self._handle_partial, queued)
         job.signals.done.connect(self._handle_done, queued)
         job.signals.failed.connect(self._handle_failed, queued)
-        QThreadPool.globalInstance().start(job, self._priority)
+        (self._pool or QThreadPool.globalInstance()).start(job, self._priority)
 
     def cancel(self) -> None:
         """Drop the current job; its results are ignored from now on."""

@@ -1673,6 +1673,9 @@ class ImagePanel(BaseViewerPanel):
         dialog = ExifDialog(self.metadata, self)
         dialog.exec()
 
+    def summary_lines(self) -> list[str]:
+        return [f"{key}: {value}" for key, value in self.metadata.items()]
+
     def retranslate_ui(self) -> None:
         buttons = [
             (self.btn_zoom_out, tr("Zoom Out")),

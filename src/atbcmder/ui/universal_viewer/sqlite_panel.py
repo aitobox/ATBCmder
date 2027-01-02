@@ -2024,6 +2024,9 @@ class SqlitePanel(BaseViewerPanel):
         self.search_bar.clear_search()
         self.search_bar.hide()
 
+    def summary_lines(self) -> list[str]:
+        return [self.summary_label.text()]
+
     def retranslate_ui(self) -> None:
         self.left_header.setText(tr("Tables & Views"))
         self.filter_edit.setPlaceholderText(tr("Filter tables..."))

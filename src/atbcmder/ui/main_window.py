@@ -1402,7 +1402,10 @@ class MainWindow(
     def _on_quick_view_timer_timeout(self) -> None:
         opp = self._opposite_panel()
         if opp and opp.is_quick_view_active() and self._pending_quick_view_path:
-            opp.update_quick_view(self._pending_quick_view_path)
+            entry = self.active_panel.current_model().get_active_entry()
+            if getattr(entry, "path", "") != self._pending_quick_view_path:
+                entry = None
+            opp.update_quick_view(self._pending_quick_view_path, entry)
 
     def cmd_QuickView(self, checked: bool | None = None) -> None:
         if not self.active_panel:
@@ -1416,7 +1419,7 @@ class MainWindow(
             # Turned on
             entry = self.active_panel.current_model().get_active_entry()
             if entry:
-                opp.update_quick_view(entry.path)
+                opp.update_quick_view(entry.path, entry)
         if hasattr(self, '_update_view_actions_state'):
             self._update_view_actions_state()
 
@@ -1438,7 +1441,7 @@ class MainWindow(
                 # Immediately load selected item
                 entry = panel.current_model().get_active_entry()
                 if entry:
-                    opp.update_quick_view(entry.path)
+                    opp.update_quick_view(entry.path, entry)
 
             if self._last_active_panel:
                 try:
@@ -2445,9 +2448,26 @@ class MainWindow(
                 return
 
         # --- Slow path: download to temp file first --------------------------
+        if not self._confirm_large_download(vfs_path):
+            return
         tmp_path = self._download_vfs_temp(vfs_path, driver)
         if tmp_path:
             self._show_vfs_temp_in_viewer(tmp_path, vfs_path, force_internal)
+
+    def _confirm_large_download(self, vfs_path: str) -> bool:
+        """Ask before a file of unusual size is downloaded only to be looked at."""
+        from atbcmder.core.remote_preview import confirm_limit
+        from .universal_viewer.structured_panel import format_size
+        model = self.active_panel.current_model() if self.active_panel else None
+        entry = model.get_active_entry() if model is not None else None
+        size = int(getattr(entry, "size", 0) or 0) if getattr(entry, "path", "") == vfs_path else 0
+        if size <= confirm_limit():
+            return True
+        name = os.path.basename(vfs_path.rstrip("/"))
+        answer = QMessageBox.question(
+            self if isinstance(self, QWidget) else None, tr("Large File"),
+            safe_tr("%s is on a server and %s large.", name, format_size(size)) + "\n" + tr("Download it now?"))
+        return answer == QMessageBox.StandardButton.Yes
 
     def _show_vfs_temp_in_viewer(self, tmp_path: str, vfs_path: str, force_internal: bool = False) -> None:
         """View a downloaded/extracted VFS temp copy and delete it when the viewer goes away."""
@@ -2464,6 +2484,7 @@ class MainWindow(
             return
 
         dlg = UniversalViewerDialog(tmp_path, self)
+        dlg.set_source_uri(vfs_path)
         dlg.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
         dlg.destroyed.connect(lambda: _discard_vfs_temp(tmp_path))
         self._show_viewer(dlg)

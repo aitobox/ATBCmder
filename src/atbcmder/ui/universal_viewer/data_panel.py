@@ -1396,6 +1396,9 @@ class DataPanel(BaseViewerPanel):
         self._raw_loaded = False
         self.summary_label.setText("")
 
+    def summary_lines(self) -> list[str]:
+        return [self.summary_label.text()]
+
     def retranslate_ui(self) -> None:
         self.tree.setHeaderLabels([tr("Key / Node"), tr("Value"), tr("Type")])
         filter_holder = (

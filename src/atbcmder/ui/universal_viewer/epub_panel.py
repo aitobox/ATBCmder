@@ -11,7 +11,7 @@ from __future__ import annotations
 import hashlib
 import os
 from dataclasses import dataclass, field
-from typing import Any, Optional
+from typing import Any, Iterator, Optional
 from PySide6.QtCore import Qt, QUrl, QBuffer, QIODevice, QByteArray, QThreadPool, Signal
 from PySide6.QtWidgets import (
     QWidget, QVBoxLayout, QHBoxLayout, QSplitter, QTreeView,
@@ -821,6 +821,19 @@ class _EpubReaderBase(BaseViewerPanel):
             parent_item.appendRow(item)
             if entry.children:
                 self._populate_toc(entry.children, item)
+
+    def text_parts(self) -> Iterator[str]:
+        from PySide6.QtGui import QTextDocumentFragment
+        for chapter in self.model.spine:
+            markup = chapter.content_html.decode("utf-8", "replace")
+            yield QTextDocumentFragment.fromHtml(markup).toPlainText()
+
+    def summary_lines(self) -> list[str]:
+        meta = self.model.metadata
+        facts = (
+            (tr("Title:"), meta.title), (tr("Author:"), meta.author), (tr("Publisher:"), meta.publisher),
+            (tr("Language:"), meta.language))
+        return [f"{label} {value}" for label, value in facts if value]
 
     def retranslate_ui(self) -> None:
         """Re-apply localized tooltips, combo labels, and search placeholder."""

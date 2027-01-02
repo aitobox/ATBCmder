@@ -10,7 +10,7 @@ import threading
 import warnings
 from collections import deque
 from dataclasses import dataclass
-from typing import Optional, Sequence
+from typing import Iterator, Optional, Sequence
 
 from PySide6.QtCore import QEvent, QObject, QRunnable, Qt, QThreadPool, QTimer, Signal
 from PySide6.QtGui import QAction, QFontDatabase, QKeySequence, QPalette, QShortcut
@@ -1346,6 +1346,12 @@ class ArchiveInspectorPanel(BaseViewerPanel):
         self.summary_stats_label.setText("")
         self.action_status_label.setText("")
         self.format_badge.setText("")
+
+    def text_parts(self) -> Iterator[str]:
+        yield "\n".join(entry[0] for entry in self._entries)
+
+    def summary_lines(self) -> list[str]:
+        return [self.summary_stats_label.text(), *super().summary_lines()]
 
     def retranslate_ui(self) -> None:
         filter_holder = tr("Filter files (⌘F)...") if sys.platform == "darwin" else tr("Filter files (Ctrl+F)...")

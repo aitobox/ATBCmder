@@ -116,12 +116,17 @@ def load_markdown(
 class HtmlDocumentFiller(HtmlFiller):
     """Shows a :class:`LoadedMarkdown` in a browser without blocking the event loop."""
 
-    def fill(self, loaded: LoadedMarkdown, on_done: Callable[[], None]) -> None:
-        """Replace the browser's content; *on_done* runs once all of it is in place."""
+    def fill(self, loaded: LoadedMarkdown, zoomed: Callable[[str], str], on_done: Callable[[], None]) -> None:
+        """Replace the browser's content; *on_done* runs once all of it is in place.
+
+        *zoomed* adapts the font sizes of a page to the zoom of the panel.
+        """
         if not loaded.slices:
             self.cancel()
-            self._browser.setHtml(loaded.full_html)
+            self._browser.setHtml(zoomed(loaded.full_html))
             on_done()
             return
         self.fill_slices(
-            loaded.slices, lambda html: build_full_markdown_html(html, is_dark=loaded.is_dark), on_done)
+            loaded.slices,
+            lambda html: zoomed(build_full_markdown_html(html, is_dark=loaded.is_dark)),
+            on_done)

@@ -143,6 +143,16 @@ When you highlight a directory or a file format that cannot be rendered as text 
 - **UNIX Permission Matrix**: Displays the 4-digit octal permission mode (e.g. `0755`, `0644`) alongside a read-only 3x3 checkbox matrix for Owner, Group, and Others (`rwx`).
 - **Asynchronous Background Hashes**: For files, an asynchronous background thread (`HashWorker`) computes MD5 and SHA-256 cryptographic hashes without blocking the interface. For directories, it scans and reports the aggregate count of nested files and subfolders.
 
+### 2.6 Files on Servers and in Cloud Storage
+
+Quick View also shows files on FTP, SFTP, WebDAV and SMB servers, in cloud storage, and inside archives.
+
+- The download starts once the cursor rests on a file, and shows its progress with a **Cancel** button. It does not hold up the folder listing or other previews.
+- Files over 16 MB wait for a click on **Download File**. Set `remote_preview_mb` in the `viewer` section of the configuration to change the limit.
+- `F3` asks before it downloads more than 100 MB (`remote_confirm_mb`).
+- If the connection fails, the preview says why and offers **Retry**.
+- The temporary copy is deleted when you move on.
+
 ---
 
 ## 3. Universal Lister (`F3` / `Fn+F3` / `cm_View`)
@@ -166,6 +176,24 @@ The Lister features an integrated quick-action toolbar providing rapid access to
 - **Go to Line (`Ctrl+G` / `Cmd+G`)**: Prompts for a line number to jump directly to target code.
 - **Open in System (`Ctrl+O` / `Cmd+O`)**: Hands the file off to the macOS system default application (e.g. Preview, Safari, or Xcode).
 - **Fullscreen (`F11` / `Alt+Enter`)**: Maximizes the Lister window to fill the display.
+- **Copy**: The Copy button and the **File** menu copy the full path (`Shift+Cmd+C` / `Ctrl+Shift+C`), the name (`Option+Cmd+C` / `Ctrl+Alt+C`), all text (`Shift+Cmd+T` / `Ctrl+Shift+T`) or the file details (`Shift+Cmd+I` / `Ctrl+Shift+I`). The details hold size and dates plus what the panel found out, for example the camera data of a photo or the author of a book. For a remote file, the address is copied, not the path of the temporary copy.
+- **Compare with Opposite Panel (`Shift+Cmd+D` / `Ctrl+Shift+D`)**: Shows the differences between the viewed file and the file under the cursor of the other panel. The tooltip says why when there is nothing to compare with.
+
+### Same Keys in Every Panel
+
+Find, Find Next, zoom, copy, full screen, `N` / `P`, `1` / `2` / `3`, `F4` and `Esc` work the same in all panels. The copy, find and zoom keys also work in Quick View after a click into the preview. See [Keyboard Shortcuts](keyboard_shortcuts.md) for the full list.
+
+| Panel | Find | Zoom | Edit (`F4`) |
+|---|:---:|:---:|:---:|
+| Text and hex, data (JSON, YAML, TOML, XML), Markdown, notebooks, patches | ✓ | ✓ | ✓ |
+| Documents, spreadsheets, e-mail | ✓ | ✓ | ✓ |
+| PDF, presentations, books, mailboxes, compiled Python | ✓ | ✓ | |
+| Images | | ✓ | ✓ |
+| Fonts, comics | | ✓ | |
+| Maps, HTTP archives | ✓ | | ✓ |
+| Databases, archives, model files | ✓ | | |
+| Certificates | | | ✓ |
+| Audio and video, arrays, torrents | | | |
 
 ---
 

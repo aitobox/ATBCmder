@@ -6,7 +6,7 @@ import logging
 import os
 import shutil
 import stat
-from typing import Optional
+from typing import Iterator, Optional
 
 from PySide6.QtCore import QEvent, QThreadPool, QUrl, Qt, Signal
 from PySide6.QtGui import QFont, QImage, QKeySequence, QShortcut, QTextDocument
@@ -49,6 +49,7 @@ from .email_helpers import (
     sanitize_attachment_filename as _sanitize_attachment_filename,
 )
 from .flow_layout import FlowLayout
+from .html_zoom import HtmlZoomMixin, set_html_in_place
 from .link_policy import LinkPolicy
 from .mail_source import MessageSpan
 from .search_bar import ViewerSearchBar
@@ -133,7 +134,7 @@ a {{ color: {link}; text-decoration: none; }}
 _EMAIL_CSS = _build_email_css(False)
 
 
-class EmailPanel(BaseViewerPanel):
+class EmailPanel(HtmlZoomMixin, BaseViewerPanel):
     """Panel providing email inspection for .eml files with decoded headers, body, and attachments."""
 
     MAX_RENDER_SIZE: int = MAX_RENDER_SIZE[PanelId.EMAIL]
@@ -582,7 +583,7 @@ class EmailPanel(BaseViewerPanel):
             )
 
         full_html = f"<html><head>{css}</head><body>{self._body_html()}</body></html>"
-        self.browser.setHtml(full_html)
+        set_html_in_place(self.browser, self.zoomed(full_html))
 
     def _body_html(self) -> str:
         """The message text as HTML, as chosen by the view mode."""
@@ -852,9 +853,8 @@ class EmailPanel(BaseViewerPanel):
 
     # -- PDF ---------------------------------------------------------------
 
-    def _printable_document(self) -> QTextDocument:
-        """The message with its header, in light colours whatever the view shows."""
-        fields = [
+    def _header_fields(self) -> list[tuple[str, str]]:
+        return [
             (tr("From:"), self._raw_from or ""),
             (ptr("email_header", "To:"), self._raw_to or ""),
             (tr("Cc:"), self._raw_cc),
@@ -862,9 +862,12 @@ class EmailPanel(BaseViewerPanel):
             ("", self._raw_date),
             (tr("📎 Attachments:"), ", ".join(item.filename for item in self._attachments)),
         ]
+
+    def _printable_document(self) -> QTextDocument:
+        """The message with its header, in light colours whatever the view shows."""
         rows = "".join(
             f"<tr><td><b>{html.escape(name)}</b></td><td>{html.escape(value)}</td></tr>"
-            for name, value in fields if value)
+            for name, value in self._header_fields() if value)
         header = (
             f"<h2>{html.escape(self._raw_subject or tr('(No Subject)'))}</h2>"
             f'<table cellpadding="2">{rows}</table><hr/>')
@@ -1002,24 +1005,24 @@ class EmailPanel(BaseViewerPanel):
 
     def zoom_in(self) -> None:
         if self._view_mode == "raw":
-            self.raw_viewer.zoomIn(1)
+            self.raw_viewer.zoom_in()
         else:
-            self.browser.zoomIn(1)
+            super().zoom_in()
 
     def zoom_out(self) -> None:
         if self._view_mode == "raw":
-            self.raw_viewer.zoomOut(1)
+            self.raw_viewer.zoom_out()
         else:
-            self.browser.zoomOut(1)
+            super().zoom_out()
 
     def reset_zoom(self) -> None:
-        doc = self.browser.document()
-        font = doc.defaultFont()
-        font.setPointSize(14)
-        doc.setDefaultFont(font)
-        raw_font = self.raw_viewer.font()
-        raw_font.setPointSize(12)
-        self.raw_viewer.setFont(raw_font)
+        if self._view_mode == "raw":
+            self.raw_viewer.zoom_reset()
+        else:
+            super().reset_zoom()
+
+    def render_zoomed(self) -> None:
+        self._render_body_html()
 
     def cleanup(self) -> None:
         self._load_generation += 1
@@ -1048,6 +1051,12 @@ class EmailPanel(BaseViewerPanel):
         self._clear_attachment_chips()
         self._attachments.clear()
         self.attach_frame.hide()
+
+    def text_parts(self) -> Iterator[str]:
+        yield self.browser.toPlainText()
+
+    def summary_lines(self) -> list[str]:
+        return [f"{label} {value}" for label, value in self._header_fields() if value]
 
     def retranslate_ui(self) -> None:
         self.btn_mode_html.setText(tr("HTML"))

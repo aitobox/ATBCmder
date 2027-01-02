@@ -826,8 +826,6 @@ def test_p1_134_presentation_panel_guards_shortcuts_retranslate_and_dark_css(
 
     panel = PresentationPanel()
     qtbot.addWidget(panel)
-    assert panel._zoom_in.context() == Qt.ShortcutContext.WidgetWithChildrenShortcut
-    assert panel._zoom_out.context() == Qt.ShortcutContext.WidgetWithChildrenShortcut
 
     # Direct load rejects > MAX_RENDER_SIZE
     panel.load(str(pptx_path))

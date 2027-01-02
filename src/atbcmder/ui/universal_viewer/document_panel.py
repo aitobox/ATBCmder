@@ -12,7 +12,7 @@ import subprocess
 import sys
 import threading
 import zipfile
-from typing import BinaryIO, Optional
+from typing import BinaryIO, Iterator, Optional
 
 from PySide6.QtCore import QEvent, QObject, QPoint, QRunnable, QThreadPool, QTimer, Qt, QUrl, Signal
 from PySide6.QtWidgets import (
@@ -28,7 +28,7 @@ from PySide6.QtWidgets import (
     QVBoxLayout,
     QWidget,
 )
-from PySide6.QtGui import QDesktopServices, QKeySequence, QPalette, QShortcut
+from PySide6.QtGui import QDesktopServices, QPalette
 
 from atbcmder.core.file_type_registry import MAX_RENDER_SIZE, PanelId
 from atbcmder.core.i18n import safe_tr, tr
@@ -36,6 +36,7 @@ from atbcmder.core.theme_manager import ThemeManager
 from atbcmder.utils.qt_utils import safe_disconnect
 from .base_panel import BaseViewerPanel, ViewerCapabilities
 from .footer_bar import CenteredFooterBar
+from .html_zoom import HtmlZoomMixin
 from .iwork_quicklook import (
     QlmanageRunnable,
     QuickLookPreviewWidget,
@@ -307,7 +308,7 @@ class _DocxParseRunnable(QRunnable):
             self.signals.finished.emit(self._generation, self._filepath, None, 0, str(exc))
 
 
-class DocumentPanel(BaseViewerPanel):
+class DocumentPanel(HtmlZoomMixin, BaseViewerPanel):
     """Rich document viewing panel for Word (.docx, .doc), RTF, ODT, and Apple Pages (.pages)."""
 
     MAX_RENDER_SIZE: int = MAX_RENDER_SIZE[PanelId.DOCUMENT]
@@ -315,7 +316,12 @@ class DocumentPanel(BaseViewerPanel):
     SUPPORTED_EXTENSIONS = frozenset({".docx", ".docm", ".dotx", ".dotm", ".doc", ".rtf", ".odt", ".pages"})
     REQUIRED_PACKAGES = ["python-docx"]
 
-    CAPABILITIES = ViewerCapabilities.SEARCH | ViewerCapabilities.SEARCH_OPTIONS | ViewerCapabilities.EDIT_HANDOFF
+    CAPABILITIES = (
+        ViewerCapabilities.SEARCH
+        | ViewerCapabilities.SEARCH_OPTIONS
+        | ViewerCapabilities.ZOOM
+        | ViewerCapabilities.EDIT_HANDOFF
+    )
 
     #: Emitted when document parsing/rendering finishes (sync or async).
     document_loaded = Signal()
@@ -446,12 +452,6 @@ class DocumentPanel(BaseViewerPanel):
 
         layout.addWidget(self.footer_widget)
 
-        # Zoom shortcuts
-        self._zoom_in = QShortcut(QKeySequence.StandardKey.ZoomIn, self)
-        self._zoom_in.activated.connect(self.browser.zoomIn)
-        self._zoom_out = QShortcut(QKeySequence.StandardKey.ZoomOut, self)
-        self._zoom_out.activated.connect(self.browser.zoomOut)
-
         self._connect_theme_signal()
         self._apply_theme()
 
@@ -500,6 +500,9 @@ class DocumentPanel(BaseViewerPanel):
                 self.info_lbl.setStyleSheet(f"color: #8c959f; font-size: {font_px('caption')}px;")
         finally:
             self._updating_theme = False
+        self.render_zoomed()
+
+    def render_zoomed(self) -> None:
         if self._last_pages:
             self._render_pages(self._last_pages, self._last_total_words, preserve_page=self._current_page)
 
@@ -834,7 +837,7 @@ class DocumentPanel(BaseViewerPanel):
 
             css = _build_doc_css(self._is_dark_theme())
             full_html = f"<html><head>{css}</head><body>{''.join(cards)}</body></html>"
-            self.browser.setHtml(full_html)
+            self.browser.setHtml(self.zoomed(full_html))
 
             # Index page header block numbers via unique internal anchors (immune to body text matches).
             self._page_start_blocks.clear()
@@ -1092,6 +1095,9 @@ class DocumentPanel(BaseViewerPanel):
     def closeEvent(self, event) -> None:
         self.cleanup()
         super().closeEvent(event)
+
+    def text_parts(self) -> Iterator[str]:
+        yield self.browser.toPlainText()
 
     def retranslate_ui(self) -> None:
         if hasattr(self, "outline_btn"):

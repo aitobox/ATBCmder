@@ -495,8 +495,8 @@ def test_pdf_dpr_dark_mode_dual_spread_lru_and_async_thumbnails(tmp_path, qtbot)
     panel.toggle_bookmarks_btn.setChecked(True)
     panel._toggle_sidebar()
     panel.btn_tab_thumbnails.click()
-    qtbot.waitUntil(lambda: len(panel.thumbnail_list._cache) > 0, timeout=4000)
-    assert 0 in panel.thumbnail_list._cache
+    # Two pages are drawn at once, so either may be ready first.
+    qtbot.waitUntil(lambda: 0 in panel.thumbnail_list._cache, timeout=4000)
 
     # 4. Native QPrinter print helper renders to PDF printer without error
     from PySide6.QtPrintSupport import QPrinter

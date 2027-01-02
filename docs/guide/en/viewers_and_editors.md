@@ -292,12 +292,42 @@ The primary text inspection engine is optimized for high-speed browsing and huge
 - **Pygments Syntax Highlighting**: Over 150 programming and configuration languages supported with dynamic Light/Dark mode adaptation.
 - **Dynamic Encoding Switcher**: Statistical charset detection (`chardet`) with status bar manual switching between UTF-8, GB18030, Big5, Shift-JIS, Windows-1252, and ISO-8859-1.
 - **Live Tail Mode (`F5`)**: Engage `FileTailWatcher` to stream appending log lines in real time, matching UNIX `tail -f`. Press `F5` again to pause.
+- **Log Filters**: Logs are recognised by their content: time stamps with a severity, syslog lines, or one JSON object per line. Lines are coloured by severity, and the buttons above the text show how many errors, warnings, info and debug lines there are. Click a button to hide or show its lines. A stack trace stays with the message above it.
+- **White Space, Bookmarks and Sections**: These are in the context menu of the text, and on keys:
+
+| Keys | Action |
+|---|---|
+| `Alt+I` / `⌥I` | Show or hide marks for spaces, tabs and line ends |
+| `Alt+B` / `⌥B` | Toggle a bookmark on the current line |
+| `Alt+N`, `Alt+P` / `⌥N`, `⌥P` | Go to the next or previous bookmark |
+| `Alt+J`, `Alt+K` / `⌥J`, `⌥K` | Go to the next or previous heading or definition; in logs, the next or previous problem |
 
 #### 3.2.5 Raw Hex Byte Inspection (`2` / Hex Mode)
 When inspecting binaries, firmware dumps, compiled libraries, or corrupted files:
 
-- **16-Byte Hex Grid**: Displays 8-digit hex offset addresses, 16 hexadecimal bytes split into two 8-byte visual columns, and printable ASCII text on the right (`.` for control bytes).
+- **Files of Any Size**: Only the rows on screen are read from the file, so a disk image of many gigabytes opens at once and uses at most 4 MB of memory for its content.
+- **Search**: `⌘F` / `Ctrl+F` searches the whole file for text, or for bytes written as `4D 5A` or `0x4D5A`.
+- **Selection**: Drag, or hold `Shift` with the arrow keys. `⌘C` / `Ctrl+C` copies the bytes as hex; the context menu also copies them as text.
+- **16-Byte Hex Grid**: Displays 8, 12 or 16-digit hex offset addresses, depending on the file size, 16 hexadecimal bytes split into two 8-byte visual columns, and printable ASCII text on the right (`.` for control bytes).
 - **Auto-Hex Detection**: If null bytes (`\x00`) are detected within the first 1 KB of a file, ATBCmder automatically switches to Hex mode to prevent terminal garble.
+
+#### 3.2.6 Structured Data (`DataPanel`)
+JSON, JSONL/NDJSON, YAML, TOML, XML and property lists open as a tree of keys and values.
+
+- **Table**: When the file or the selected node is a list of objects, **Table** shows it with one column per key. Click a column header to sort up, down, or not at all. Double-click a row to see that record as a tree.
+- **Large JSONL Files**: Files over 5 MB open directly as a table. Records are read from the file as you scroll, so there is no size limit.
+- **Filter**: Type words to find them in keys and values, or an expression in the style of JSONPath or jq. A mistake in an expression is reported with its position.
+
+| Expression | Result |
+|---|---|
+| `$.items[*].name` | The name of each item |
+| `$..price` | Every price, at any depth |
+| `$.items[?(@.price < 10)]` | Items that cost less than 10 |
+| `.level == "error" and .ms > 500` | Records of a list or JSONL file for which this is true |
+| `.items[] \| select(.name =~ "^a") \| .price` | Prices of the items whose name starts with "a" |
+
+- **Syntax Errors**: If a file cannot be parsed, the message names the line and column, and **Go to Line** marks the place in the source.
+- **Source and Copying**: **Raw Source** shows the formatted file, and **Minify** removes its white space (up to 500,000 characters). The context menu copies a node's value, path, or whole subtree as JSON or YAML.
 
 ---
 

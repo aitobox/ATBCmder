@@ -327,3 +327,41 @@ def serialize_subtree(value: Any, fmt: str = "json") -> str:
         return json.dumps(value, indent=2, ensure_ascii=False, default=str)
     except Exception:  # non-serializable value; fall back to plain str()
         return str(value)
+
+
+def locate_error(error: BaseException) -> tuple[int, int] | None:
+    """Line and column (from 1) at which parsing failed, as far as the parser tells."""
+    cause = error.__cause__
+    line_match = re.match(r"Line (\d+): ", str(error))
+    if line_match:  # one record of a JSONL file
+        return int(line_match.group(1)), getattr(cause, "colno", 1)
+    if isinstance(error, json.JSONDecodeError):
+        return error.lineno, error.colno
+    mark = getattr(error, "problem_mark", None) or getattr(error, "context_mark", None)
+    if mark is not None:  # YAML
+        return mark.line + 1, mark.column + 1
+    position = getattr(error, "position", None)
+    if isinstance(position, tuple) and len(position) == 2:  # XML
+        return position[0], position[1] + 1
+    line, offset = getattr(error, "lineno", None), getattr(error, "offset", None)
+    if line is not None and offset is not None:  # XML property lists
+        return int(line), int(offset) + 1
+    toml_match = re.search(r"at line (\d+), column (\d+)", str(error))
+    return (int(toml_match.group(1)), int(toml_match.group(2))) if toml_match else None
+
+
+def describe_error(error: BaseException) -> str:
+    """What went wrong, in one line."""
+    problem, position = getattr(error, "problem", None), locate_error(error)
+    if problem and position:  # YAML repeats the place, and a name that stands for the file
+        return f"{problem} (line {position[0]}, column {position[1]})"
+    return " ".join(str(error).split())
+
+
+def minify_json(text: str) -> str:
+    """JSON, or each line of JSONL, without white space between the tokens."""
+    try:
+        return json.dumps(fast_json.loads(text), ensure_ascii=False, separators=(",", ":"))
+    except ValueError:
+        return "\n".join(json.dumps(fast_json.loads(line), ensure_ascii=False, separators=(",", ":"))
+                         for line in text.splitlines() if line.strip())

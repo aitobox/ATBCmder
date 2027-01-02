@@ -18,14 +18,14 @@ def test_tree_failure_restores_previous_state_and_reload_recovers(
     panel = DataPanel()
     qtbot.addWidget(panel)
     panel.tree.setUpdatesEnabled(enabled)
-    build_tree = panel._build_tree
+    build_tree = panel._add_nodes
 
     def fail_after_build(*args: Any, **kwargs: Any) -> None:
         build_tree(*args, **kwargs)
         raise RuntimeError("injected tree construction failure")
 
     with monkeypatch.context() as scope:
-        scope.setattr(panel, "_build_tree", fail_after_build)
+        scope.setattr(panel, "_add_nodes", fail_after_build)
         panel.load(str(filepath))
         assert not panel.error_banner.isHidden()
         assert "injected tree construction failure" in panel.error_label.text()

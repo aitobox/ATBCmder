@@ -1,5 +1,8 @@
 """DataPanel — Asynchronous, lazy-loading structured data viewer for JSON, JSONL/NDJSON,
 TOML, YAML (single & multi-document), XML, and Plist files.
+
+Lists of objects can also be shown as a table. JSONL files of any size open as a table whose
+records are read from the file when they are scrolled into view.
 """
 from __future__ import annotations
 
@@ -9,10 +12,11 @@ import os
 import stat
 import sys
 import warnings
-from typing import Any, BinaryIO, Optional
+from array import array
+from typing import Any, BinaryIO, Callable, Iterator, Optional, Sequence
 
 from PySide6.QtCore import QEvent, QThread, Qt, Signal
-from PySide6.QtGui import QAction, QColor, QFontDatabase, QKeySequence, QPalette, QShortcut
+from PySide6.QtGui import QAction, QColor, QFontDatabase, QKeySequence, QPalette, QShortcut, QTextCursor, QTextFormat
 from PySide6.QtWidgets import (
     QApplication,
     QFrame,
@@ -23,6 +27,7 @@ from PySide6.QtWidgets import (
     QMenu,
     QPushButton,
     QStackedWidget,
+    QTextEdit,
     QTreeWidget,
     QTreeWidgetItem,
     QVBoxLayout,
@@ -39,16 +44,24 @@ from ..overflow_toolbar import OverflowController
 from .base_panel import BaseViewerPanel, ViewerCapabilities
 from .code_viewer import CodeViewerWidget
 from .data_parser import (
+    describe_error,
     format_jsonpath,
     format_raw_source,
     format_xpath,
     get_type_kind,
     get_type_label,
+    locate_error,
+    minify_json,
     parse_data_bytes,
     parse_xml_bytes,
     serialize_subtree,
 )
+from .data_query import Hit, QueryError, is_query, parse_query
+from .data_records import SAMPLE_RECORDS, LineRecords, ListRecords, index_lines, is_table, record_columns
+from .data_table import DataTable
 from .highlighter_pygments import PygmentsHighlighter
+from .panel_job import JobContext, PanelJobSlot
+from .search_bar import ERROR_STYLE
 from .viewer_palette import viewer_palette
 
 _log = logging.getLogger(__name__)
@@ -57,15 +70,22 @@ MAX_STRUCTURE_DEPTH = 50
 MAX_TREE_NODES = 10_000
 MAX_PREVIEW_ITEMS = 1000
 ASYNC_PARSE_THRESHOLD = 64 * 1024  # 64 KiB: parse off GUI thread
+#: Larger JSONL files are read through an index of their lines.
+INDEX_THRESHOLD = 5 * 1024 * 1024
+JSONL_EXTENSIONS = frozenset({".jsonl", ".ndjson"})
+#: Most results of a filter expression that are shown.
+MAX_HITS = 100_000
+#: One very long line is slow to lay out.
+MAX_MINIFIED_CHARS = 500_000
+_TREE, _RAW, _TABLE, _NOTHING = range(4)  # pages of the view stack
 LAZY_EXPAND_DEPTH = 2  # Eagerly populate depths 0..1; lazy-load depth >= 2 on expand
 
-_PATH_ROLE = int(Qt.ItemDataRole.UserRole)
-_SEGMENTS_ROLE = _PATH_ROLE + 1
-_TYPE_KIND_ROLE = _PATH_ROLE + 2
-_SCALAR_VALUE_ROLE = _PATH_ROLE + 3
-_LAZY_DATA_ROLE = _PATH_ROLE + 4
-_LAZY_SENTINEL_ROLE = _PATH_ROLE + 5
-_TRUNCATION_ITEM_ROLE = _PATH_ROLE + 6
+_SEGMENTS_ROLE = int(Qt.ItemDataRole.UserRole) + 1
+_TYPE_KIND_ROLE = _SEGMENTS_ROLE + 1
+_SCALAR_VALUE_ROLE = _SEGMENTS_ROLE + 2
+_LAZY_DATA_ROLE = _SEGMENTS_ROLE + 3
+_LAZY_SENTINEL_ROLE = _SEGMENTS_ROLE + 4
+_TRUNCATION_ITEM_ROLE = _SEGMENTS_ROLE + 5
 
 
 class _SpecialFileError(OSError):
@@ -89,16 +109,11 @@ def _open_regular_binary(filepath: str) -> BinaryIO:
         raise
 
 
-def _get_type_label(val: Any) -> str:
-    """Return friendly type name for structured value."""
-    return get_type_label(val)
-
-
 class DataParseWorker(QThread):
     """Background worker that reads and parses a structured data file off the GUI thread."""
 
     parsed = Signal(int, object, str, bool)  # (generation, data, fmt_key, parser_truncated)
-    failed = Signal(int, str)  # (generation, error_message)
+    failed = Signal(int, str, object)  # (generation, error_message, (line, column) or None)
 
     def __init__(
         self,
@@ -148,15 +163,17 @@ class DataParseWorker(QThread):
                 self.failed.emit(
                     self._generation,
                     safe_tr("Skipped special file '%s': not a regular file", self._filepath),
+                    None,
                 )
         except ImportError:
             if not self._is_cancelled():
-                self.failed.emit(self._generation, tr("YAML support requires 'pyyaml' library."))
+                self.failed.emit(self._generation, tr("YAML support requires 'pyyaml' library."), None)
         except Exception as exc:
             if not self._is_cancelled():
                 self.failed.emit(
                     self._generation,
-                    safe_tr("Could not parse file (%s): %s", self._ext, str(exc)),
+                    safe_tr("Could not parse file (%s): %s", self._ext, describe_error(exc)),
+                    locate_error(exc),
                 )
 
 
@@ -196,6 +213,16 @@ class DataPanel(BaseViewerPanel):
         self.lazy_expand_depth: int = self.LAZY_EXPAND_DEPTH
         self._updating_theme: bool = False
         self._muted_fg: Optional[QColor] = None
+        self._data: Any = None
+        self._records: Optional[LineRecords] = None  # of a file read through an index
+        self._columns: list[str] = []  # of that file
+        self._table_path: Optional[tuple[str | int, ...]] = None  # of the list in the table
+        self._table_has_hits = False  # the table shows values that an expression returned
+        self._tree_is_partial = False  # the tree shows results or one record
+        self._error_position: Optional[tuple[int, int]] = None
+        self._parse_job = PanelJobSlot(self)
+        self._filter_job = PanelJobSlot(self)
+        self._raw_job = PanelJobSlot(self)
         self._theme_connected: bool = False
 
         self._setup_ui()
@@ -203,7 +230,17 @@ class DataPanel(BaseViewerPanel):
 
     @property
     def is_loading(self) -> bool:
-        return self._parse_worker is not None
+        return self._parse_worker is not None or (self._parse_job.is_running and self._records is None)
+
+    @property
+    def is_busy(self) -> bool:
+        """True while loading, indexing, filtering, sorting or formatting goes on."""
+        return (self.is_loading or self._parse_job.is_running or self._filter_job.is_running
+                or self._raw_job.is_running or self.table.is_busy)
+
+    @property
+    def is_table_view(self) -> bool:
+        return self.view_stack.currentIndex() == _TABLE
 
     @property
     def is_raw_view(self) -> bool:
@@ -333,7 +370,11 @@ class DataPanel(BaseViewerPanel):
         eb_layout = QHBoxLayout(self.error_banner)
         eb_layout.setContentsMargins(*insets("lg", "sm"))
         self.error_label = QLabel(self.error_banner)
-        eb_layout.addWidget(self.error_label)
+        self.error_label.setWordWrap(True)
+        eb_layout.addWidget(self.error_label, 1)
+        self.btn_error_line = QPushButton(self.error_banner)
+        self.btn_error_line.hide()
+        eb_layout.addWidget(self.btn_error_line)
         self.error_banner.hide()
         layout.addWidget(self.error_banner)
 
@@ -378,6 +419,16 @@ class DataPanel(BaseViewerPanel):
         self.btn_collapse_all = QPushButton(tr("Collapse All"), self.top_bar)
         tb_layout.addWidget(self.btn_collapse_all)
 
+        self.btn_table = QPushButton(tr("Table"), self.top_bar)
+        self.btn_table.setCheckable(True)
+        self.btn_table.setEnabled(False)
+        tb_layout.addWidget(self.btn_table)
+
+        self.btn_minify = QPushButton(tr("Minify"), self.top_bar)
+        self.btn_minify.setCheckable(True)
+        self.btn_minify.hide()
+        tb_layout.addWidget(self.btn_minify)
+
         self.btn_toggle_view = QPushButton(tr("Raw Source"), self.top_bar)
         self.btn_toggle_view.setCheckable(True)
         self.btn_toggle_view.setToolTip(tr("Toggle between structured Tree View and formatted Raw Source"))
@@ -389,7 +440,7 @@ class DataPanel(BaseViewerPanel):
 
         layout.addWidget(self.top_bar)
 
-        # 3. View Stack (0 = Tree View, 1 = Formatted Raw Source)
+        # 3. View Stack: tree, raw source, table, and a note when nothing matches
         self.view_stack = QStackedWidget(self)
         layout.addWidget(self.view_stack, 1)
 
@@ -417,6 +468,16 @@ class DataPanel(BaseViewerPanel):
         self.raw_highlighter = PygmentsHighlighter(self.raw_viewer.document())
         self.view_stack.addWidget(self.raw_viewer)
 
+        # 3c. Table of a list of objects
+        self.table = DataTable(self.view_stack)
+        self.table.set_table_font(mono_font)
+        self.view_stack.addWidget(self.table)
+
+        # 3d. Nothing matches the filter
+        self.nothing_label = QLabel(tr("No matches"), self.view_stack)
+        self.nothing_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.view_stack.addWidget(self.nothing_label)
+
         self._apply_theme()
 
     def _connect_signals(self) -> None:
@@ -424,6 +485,12 @@ class DataPanel(BaseViewerPanel):
         self.btn_expand_all.clicked.connect(self._expand_all_nodes)
         self.btn_collapse_all.clicked.connect(self._collapse_to_root)
         self.btn_toggle_view.clicked.connect(self._on_toggle_view_clicked)
+        self.btn_table.clicked.connect(self.toggle_table_view)
+        self.btn_minify.clicked.connect(lambda _checked: self._load_raw_source())
+        self.btn_error_line.clicked.connect(self.go_to_error)
+        self.table.record_opened.connect(self._show_record)
+        self.table.busy_changed.connect(lambda _busy: self._update_summary_label())
+        self.tree.currentItemChanged.connect(lambda *_: self._update_view_buttons())
         self.tree.itemExpanded.connect(self._on_item_expanded)
         self.tree.customContextMenuRequested.connect(self._show_context_menu)
 
@@ -474,58 +541,255 @@ class DataPanel(BaseViewerPanel):
         if self._is_raw_view:
             self.raw_viewer.zoom_in()
             return
+        self._set_data_font(min(32, self.tree.font().pointSize() + 1))
+
+    def _set_data_font(self, points: int) -> None:
         font = self.tree.font()
-        font.setPointSize(min(32, font.pointSize() + 1))
+        font.setPointSize(points)
         self.tree.setFont(font)
+        self.table.set_table_font(font)
 
     def zoom_out(self) -> None:
         if self._is_raw_view:
             self.raw_viewer.zoom_out()
             return
-        font = self.tree.font()
-        font.setPointSize(max(8, font.pointSize() - 1))
-        self.tree.setFont(font)
+        self._set_data_font(max(8, self.tree.font().pointSize() - 1))
 
     def reset_zoom(self) -> None:
         if self._is_raw_view:
             self.raw_viewer.zoom_reset()
             return
-        font = self.tree.font()
-        font.setPointSize(11)
-        self.tree.setFont(font)
+        self._set_data_font(11)
 
     def toggle_raw_view(self, show_raw: Optional[bool] = None) -> None:
         """Switch between structured Tree View and syntax-highlighted Raw Source."""
         target = (not self._is_raw_view) if show_raw is None else bool(show_raw)
-        self._is_raw_view = target
-        self.btn_toggle_view.setChecked(target)
-        self.btn_toggle_view.setText(tr("Tree View") if target else tr("Raw Source"))
-        self.btn_expand_all.setEnabled(not target)
-        self.btn_collapse_all.setEnabled(not target)
-
+        if target and self._records is not None:  # too large; the Text view reads it in parts
+            target = False
+        was_raw, self._is_raw_view = self._is_raw_view, target
         if target:
             self._ensure_raw_source_loaded()
-            self.view_stack.setCurrentIndex(1)
-        else:
-            self.view_stack.setCurrentIndex(0)
+            self.view_stack.setCurrentIndex(_RAW)
+        elif was_raw:
+            self.view_stack.setCurrentIndex(_TREE)
+            if self.filter_edit.text().strip():
+                self._apply_filter()
+        self._update_view_buttons()
 
     def _on_toggle_view_clicked(self, checked: bool) -> None:
         self.toggle_raw_view(checked)
 
+    def _update_view_buttons(self) -> None:
+        """Sync the view buttons with the shown page and with what the data allows."""
+        raw, table = self._is_raw_view, self.btn_table.isChecked() and not self._is_raw_view
+        self.btn_toggle_view.setChecked(raw)
+        self.btn_toggle_view.setText(tr("Tree View") if raw else tr("Raw Source"))
+        self.btn_toggle_view.setEnabled(self._records is None)
+        self.btn_table.setChecked(table)
+        self.btn_table.setText(tr("Tree View") if table else tr("Table"))
+        self.btn_table.setEnabled(not raw and (table or self._find_table() is not None))
+        for button in (self.btn_expand_all, self.btn_collapse_all):
+            button.setEnabled(not raw and not table)
+        self._update_truncation_banner()
+        self.btn_minify.setVisible(raw and self._data_format in ("json", "jsonl") and self._error_position is None)
+
     def _ensure_raw_source_loaded(self) -> None:
-        if self._raw_loaded or not self.filepath:
-            return
-        self._raw_loaded = True
-        ext = os.path.splitext(self.filepath)[1].lower()
-        try:
-            with _open_regular_binary(self.filepath) as fh:
+        if not self._raw_loaded and self.filepath:
+            self._raw_loaded = True
+            self._load_raw_source()
+
+    def _load_raw_source(self, then: Optional[Callable[[], None]] = None) -> None:
+        """Format the file, off the GUI thread unless it is small, and show its text."""
+        path, minify = self.filepath, self.btn_minify.isChecked()
+        ext = os.path.splitext(path)[1].lower()
+
+        def work() -> tuple[str, str]:
+            with _open_regular_binary(path) as fh:
                 raw = fh.read()
-            formatted, lang = format_raw_source(raw, ext)
+            if minify:
+                text = minify_json(raw.decode("utf-8-sig", "replace"))
+                if len(text) <= MAX_MINIFIED_CHARS:
+                    return text, "json"
+            return format_raw_source(raw, ext)
+
+        def show(result: tuple[str, str]) -> None:
+            text, language = result
             self.raw_highlighter.set_theme(self._is_dark_theme())
-            self.raw_highlighter.set_language(lang)
-            self.raw_viewer.setPlainText(formatted)
-        except Exception as exc:
-            self.raw_viewer.setPlainText(safe_tr("Could not load raw source: %s", str(exc)))
+            self.raw_highlighter.set_language(language)
+            self.raw_viewer.toggle_word_wrap(minify)
+            self.raw_viewer.setPlainText(text)
+            if then is not None:
+                then()
+
+        def fail(error: Exception) -> None:
+            self.raw_viewer.setPlainText(safe_tr("Could not load raw source: %s", str(error)))
+
+        self._raw_job.cancel()
+        try:
+            if os.path.getsize(path) >= self.async_parse_threshold:
+                self.raw_viewer.setPlainText(tr("Loading…"))
+                self._raw_job.start(lambda _ctx: work(), on_done=show, on_error=fail)
+            else:
+                show(work())
+        except Exception as exc:  # anything a malformed file makes a formatter raise
+            fail(exc)
+
+    def go_to_error(self) -> None:
+        """Show the source with the cursor where parsing failed."""
+        if self._error_position is None:
+            return
+        line, column = self._error_position
+
+        def mark() -> None:
+            viewer = self.raw_viewer
+            viewer.goto_line(min(line, viewer.document().blockCount()))
+            cursor = viewer.textCursor()
+            offset = min(max(0, column - 1), cursor.block().length() - 1)
+            cursor.setPosition(cursor.block().position() + offset)
+            viewer.setTextCursor(cursor)
+            row = QTextEdit.ExtraSelection()
+            row.format.setBackground(QColor(viewer_palette().err_bg))
+            row.format.setProperty(QTextFormat.Property.FullWidthSelection, True)
+            row.cursor = QTextCursor(cursor)
+            spot = QTextEdit.ExtraSelection()
+            spot.format.setBackground(QColor(viewer_palette().err_border))
+            spot.cursor = QTextCursor(cursor)
+            spot.cursor.movePosition(QTextCursor.MoveOperation.Right, QTextCursor.MoveMode.KeepAnchor)
+            viewer.setExtraSelections([row, spot])
+            viewer.setFocus()
+
+        self._raw_loaded = True
+        self.toggle_raw_view(True)
+        self._load_raw_source(mark)
+
+    # ------------------------------------------------------------------
+    # Table of a list of objects
+    # ------------------------------------------------------------------
+
+    def _value_at(self, segments: Sequence[str | int]) -> Any:
+        """Value in the document at *segments*; raises :class:`LookupError`."""
+        value = self._data
+        for segment in segments:
+            if isinstance(value, dict) and segment not in value:  # YAML allows keys that are not text
+                value = next(item for key, item in value.items() if str(key) == segment)
+            elif isinstance(value, (dict, list)):
+                value = value[segment]
+            else:
+                raise LookupError(segment)
+        return value
+
+    def _find_table(self) -> Optional[tuple[tuple[str | int, ...], list[Any]]]:
+        """The list of objects that the selection is in, or else the first one near the root."""
+        if self._records is not None:
+            return (), []
+        item: Optional[QTreeWidgetItem] = self.tree.currentItem()
+        paths = []
+        while item is not None:
+            paths.append(self._item_segments(item))
+            item = item.parent()
+        paths.append(())
+        if isinstance(self._data, dict):
+            paths.extend((str(key),) for key in self._data)
+        for path in paths:
+            try:
+                value = self._value_at(path)
+            except (LookupError, StopIteration, TypeError):
+                continue
+            if is_table(value):
+                return path, value
+        return None
+
+    def toggle_table_view(self, show_table: Optional[bool] = None) -> None:
+        """Switch between the tree and a table of the list of objects that is selected."""
+        target = (not self.is_table_view) if show_table is None else bool(show_table)
+        found = self._find_table() if target else None
+        if target and found is None:
+            self._update_view_buttons()
+            return
+        self._is_raw_view = False
+        self.btn_table.setChecked(target)
+        if found is not None:
+            path, records = found
+            if self._records is None and (path != self._table_path or self._table_has_hits):
+                self.table.set_records(ListRecords(records), record_columns(iter(records)))
+                self._table_path, self._table_has_hits = path, False
+            self.view_stack.setCurrentIndex(_TABLE)
+        elif self._records is not None:
+            self._show_record(max(0, self.table.currentIndex().row()))
+            return
+        else:
+            self._restore_tree()
+            self.view_stack.setCurrentIndex(_TREE)
+        self._update_view_buttons()
+        self._apply_filter()
+        self._update_summary_label()
+
+    def _show_record(self, number: int) -> None:
+        """Show one record of the table as a tree."""
+        if number >= len(self.table.records):
+            return
+        known, record = self.table.records.cached(number)
+        if not known:
+            return
+        base = self._table_path or ()
+        self._fill_tree(self._child_nodes([(number, record)], (base if not self._table_has_hits else ())))
+        self._tree_is_partial = True
+        self.btn_table.setChecked(False)
+        self.view_stack.setCurrentIndex(_TREE)
+        self.tree.setFocus()
+        self._update_view_buttons()
+
+    def _open_indexed(self, filepath: str) -> None:
+        """Show a JSONL file as a table while its lines are still being counted."""
+        self._data_format = "jsonl"
+        self.summary_label.setText(tr("Loading…"))
+
+        def work(ctx: JobContext) -> int:
+            first = True
+
+            def publish(starts: array) -> None:
+                nonlocal first
+                sample: tuple[list[str], dict[int, list[Any]]] = ([], {})
+                if first:
+                    first = False
+                    head = LineRecords(lambda: _open_regular_binary(filepath))
+                    head.extend(starts)
+                    blocks = head.load(range(min(len(starts), SAMPLE_RECORDS)), ctx.check)
+                    sample = record_columns(iter([record for block in blocks.values() for record in block])), blocks
+                ctx.publish((starts, *sample))
+
+            with _open_regular_binary(filepath) as stream:
+                return index_lines(stream, ctx.check, publish)[-1]
+
+        def show(part: tuple[array, list[str], dict[int, list[Any]]]) -> None:
+            starts, columns, blocks = part
+            if self._records is None:
+                self._records = LineRecords(lambda: _open_regular_binary(filepath))
+                self._records.extend(starts)
+                self._records.store(blocks)
+                self._columns = columns
+                self.table.set_records(self._records, columns)
+                self._table_path = ()
+                self.btn_table.setChecked(True)
+                self.view_stack.setCurrentIndex(_TABLE)
+                self._update_view_buttons()
+            else:
+                self._records.extend(starts)
+                self.table.records_added()
+            self._update_summary_label()
+
+        def finish(end: int) -> None:
+            if self._records is None:
+                self._show_error(tr("File is empty or missing."))
+                return
+            self._records.finish(end)
+            self._apply_filter()
+            self._update_summary_label()
+
+        def fail(error: Exception) -> None:
+            self._show_error(safe_tr("Could not parse file (%s): %s", ".jsonl", str(error)))
+
+        self._parse_job.start(work, on_done=finish, on_partial=show, on_error=fail)
 
     def _collapse_to_root(self) -> None:
         self.tree.collapseAll()
@@ -588,8 +852,16 @@ class DataPanel(BaseViewerPanel):
 
     def get_item_subtree_text(self, item: QTreeWidgetItem) -> str:
         """Return serialized subtree text for *item*."""
-        val = self._reconstruct_item_value(item)
-        return serialize_subtree(val, self._data_format)
+        return serialize_subtree(self._item_value(item), self._data_format)
+
+    def _item_value(self, item: QTreeWidgetItem) -> Any:
+        """The whole value of *item*, including children that the tree leaves out."""
+        if self._records is None and self._data is not None:
+            try:
+                return self._value_at(self._item_segments(item))
+            except (LookupError, StopIteration, TypeError):
+                _log.debug("No value at %s", self._item_segments(item))
+        return self._reconstruct_item_value(item)
 
     def _show_context_menu(self, pos: Any) -> None:
         item = self.tree.itemAt(pos)
@@ -621,6 +893,11 @@ class DataPanel(BaseViewerPanel):
             lambda: self._copy_to_clipboard(self.get_item_subtree_text(item))
         )
         menu.addAction(action_copy_subtree)
+        for title, fmt in ((tr("Copy as JSON"), "json"), (tr("Copy as YAML"), "yaml")):
+            action = QAction(title, menu)
+            action.triggered.connect(
+                lambda _checked=False, f=fmt: self._copy_to_clipboard(serialize_subtree(self._item_value(item), f)))
+            menu.addAction(action)
 
         menu.exec(self.tree.viewport().mapToGlobal(pos))
 
@@ -630,15 +907,16 @@ class DataPanel(BaseViewerPanel):
             if clipboard:
                 clipboard.setText(text)
 
-    def _show_error(self, message: str) -> None:
+    def _show_error(self, message: str, position: Optional[tuple[int, int]] = None) -> None:
         self.error_label.setText(message)
+        self._error_position = position
+        self.btn_error_line.setVisible(position is not None)
+        if position is not None:
+            self.btn_error_line.setText(f"{tr('Go to Line')} {position[0]}:{position[1]}")
         self.error_banner.show()
 
     def _update_truncation_banner(self) -> None:
-        if self._truncated:
-            self.truncation_banner.show()
-        else:
-            self.truncation_banner.hide()
+        self.truncation_banner.setVisible(self._truncated and not self.btn_table.isChecked() and not self._is_raw_view)
 
     # ------------------------------------------------------------------
     # Loading (sync for tiny files, background DataParseWorker for larger files)
@@ -649,6 +927,7 @@ class DataPanel(BaseViewerPanel):
         self._load_generation += 1
         current_gen = self._load_generation
         self._retire_parse_worker()
+        self._reset_data()
 
         self.filepath = filepath
         self._is_loaded = True
@@ -680,6 +959,9 @@ class DataPanel(BaseViewerPanel):
             return
 
         ext = os.path.splitext(filepath)[1].lower()
+        if ext in JSONL_EXTENSIONS and st.st_size > INDEX_THRESHOLD:
+            self._open_indexed(filepath)
+            return
         if st.st_size > self.MAX_RENDER_SIZE:
             self._show_error(
                 safe_tr(
@@ -730,7 +1012,21 @@ class DataPanel(BaseViewerPanel):
             self._show_error(tr("YAML support requires 'pyyaml' library."))
         except Exception as exc:
             _log.warning("Failed to parse data file %s: %s", filepath, exc)
-            self._show_error(safe_tr("Could not parse file (%s): %s", ext, str(exc)))
+            self._show_error(safe_tr("Could not parse file (%s): %s", ext, describe_error(exc)), locate_error(exc))
+
+    def _reset_data(self) -> None:
+        """Forget the document and return to an empty tree."""
+        for job in (self._parse_job, self._filter_job, self._raw_job):
+            job.cancel()
+        self._data = self._records = self._table_path = self._error_position = None
+        self._table_has_hits = self._tree_is_partial = False
+        self.table.set_records(ListRecords([]), [])
+        self.btn_table.setChecked(False)
+        self.btn_minify.setChecked(False)
+        self.raw_viewer.setExtraSelections([])
+        self._show_query_error(None)
+        self.view_stack.setCurrentIndex(_RAW if self._is_raw_view else _TREE)
+        self._update_view_buttons()
 
     def _on_worker_parsed(self, generation: int, data: Any, fmt_key: str, parser_truncated: bool) -> None:
         if generation != self._load_generation:
@@ -743,31 +1039,52 @@ class DataPanel(BaseViewerPanel):
             _log.warning("Failed to build data tree for %s: %s", self.filepath, exc)
             self._show_error(safe_tr("Could not parse file (%s): %s", ext, str(exc)))
 
-    def _on_worker_failed(self, generation: int, error_message: str) -> None:
+    def _on_worker_failed(
+        self, generation: int, error_message: str, position: Optional[tuple[int, int]] = None
+    ) -> None:
         if generation != self._load_generation:
             return
         self._parse_worker = None
         self.summary_label.setText("")
-        self._show_error(error_message)
+        self._show_error(error_message, position)
+        if self._is_raw_view:
+            self._ensure_raw_source_loaded()
+        self._update_view_buttons()
 
     def _populate_tree(self, data: Any, fmt_key: str, parser_truncated: bool) -> None:
+        self._data = data
         self._data_format = fmt_key
         self._truncated = bool(parser_truncated)
+        self._fill_tree(self._child_nodes(self._children_of(data), ()) if isinstance(data, (dict, list))
+                        else [("", data, ())])
+        if self._is_raw_view:
+            self._ensure_raw_source_loaded()
+        self._update_view_buttons()
+        if self.filter_edit.text().strip():
+            self._apply_filter()
 
+    def _fill_tree(self, nodes: Any) -> None:
+        """Replace the tree with *nodes*: title, value and path of each top-level item."""
         updates_enabled = self.tree.updatesEnabled()
         self.tree.setUpdatesEnabled(False)
         try:
-            root_item = self.tree.invisibleRootItem()
-            self._build_tree(data, root_item, depth=0, path="")
+            self.tree.clear()
+            self._all_items.clear()
+            self._add_nodes(self.tree.invisibleRootItem(), nodes, depth=0, total=0)
             self.tree.expandToDepth(0)
         finally:
             self.tree.setUpdatesEnabled(updates_enabled)
-
         self._total_nodes = len(self._all_items)
         self._update_truncation_banner()
         self._update_summary_label()
-        if self._is_raw_view:
-            self._ensure_raw_source_loaded()
+
+    def _restore_tree(self) -> None:
+        """Show the whole document again after results or a single record."""
+        if self._tree_is_partial and self._records is None:
+            self._tree_is_partial = False
+            data = self._data
+            self._fill_tree(self._child_nodes(self._children_of(data), ()) if isinstance(data, (dict, list))
+                            else [("", data, ())])
 
     def _parse_xml(self, source: Any) -> dict[str, Any]:
         """Convert XML stream/bytes to a nested dictionary/list structure."""
@@ -788,14 +1105,9 @@ class DataPanel(BaseViewerPanel):
         self._all_items.append(trunc_item)
 
     def _attach_lazy_placeholder(
-        self,
-        item: QTreeWidgetItem,
-        container: Any,
-        next_depth: int,
-        curr_path: str,
-        curr_segments: tuple[str | int, ...],
+        self, item: QTreeWidgetItem, container: Any, next_depth: int, segments: tuple[str | int, ...]
     ) -> None:
-        item.setData(0, _LAZY_DATA_ROLE, (container, next_depth, curr_path, curr_segments))
+        item.setData(0, _LAZY_DATA_ROLE, (container, next_depth, segments))
         sentinel = QTreeWidgetItem(item, [tr("Loading…"), "", ""])
         sentinel.setData(0, _LAZY_SENTINEL_ROLE, True)
 
@@ -812,8 +1124,8 @@ class DataPanel(BaseViewerPanel):
             if child.data(0, _LAZY_SENTINEL_ROLE):
                 item.takeChild(idx)
 
-        container, next_depth, curr_path, curr_segments = payload
-        self._build_tree(container, item, depth=next_depth, path=curr_path, segments=curr_segments)
+        container, depth, segments = payload
+        self._add_nodes(item, self._child_nodes(self._children_of(container), segments), depth, len(container))
         self._total_nodes = len(self._all_items)
         self._update_truncation_banner()
         self._update_summary_label()
@@ -844,99 +1156,190 @@ class DataPanel(BaseViewerPanel):
         finally:
             self.tree.setUpdatesEnabled(updates_enabled)
 
-    def _build_tree(
-        self,
-        data: Any,
-        parent_item: QTreeWidgetItem,
-        depth: int,
-        path: str,
-        segments: tuple[str | int, ...] = (),
-    ) -> None:
-        if depth > MAX_STRUCTURE_DEPTH or len(self._all_items) >= self.MAX_TREE_NODES:
-            if depth > MAX_STRUCTURE_DEPTH:
-                self._truncated = True
+    @staticmethod
+    def _children_of(container: Any) -> Iterator[tuple[str | int, Any]]:
+        return iter(((str(key), value) for key, value in container.items()) if isinstance(container, dict)
+                    else enumerate(container))
+
+    @staticmethod
+    def _child_nodes(
+        children: Any, parent: tuple[str | int, ...]
+    ) -> Iterator[tuple[str, Any, tuple[str | int, ...]]]:
+        """Title, value and path of *children*, which are pairs of a key and a value."""
+        for key, value in children:
+            yield f"[{key}]" if isinstance(key, int) else key, value, (*parent, key)
+
+    def _add_nodes(self, parent_item: QTreeWidgetItem, nodes: Any, depth: int, total: int) -> None:
+        """Add *nodes* below *parent_item*. *total* is their number, or 0 when it is not known."""
+        if depth > MAX_STRUCTURE_DEPTH:
+            self._truncated = True
             return
-
-        max_preview_items = self.MAX_PREVIEW_ITEMS
-        max_tree_nodes = self.MAX_TREE_NODES
+        if len(self._all_items) >= self.MAX_TREE_NODES:
+            return
         dark = self._is_dark_theme()
-
-        if isinstance(data, dict):
-            total_keys = len(data)
-            for idx, (k, v) in enumerate(data.items()):
-                if idx >= max_preview_items or len(self._all_items) >= max_tree_nodes:
-                    remaining = total_keys - idx
-                    if remaining > 0:
-                        self._add_truncation_item(parent_item, remaining)
-                    self._truncated = True
-                    return
-                key_str = str(k)
-                curr_path = f"{path}.{key_str}" if path else key_str
-                curr_segments = segments + (key_str,)
-                type_lbl = _get_type_label(v)
-                type_kind = get_type_kind(v)
-                val_str = "" if isinstance(v, (dict, list)) else ("null" if v is None else str(v))
-                item = QTreeWidgetItem(parent_item, [key_str, val_str, type_lbl])
-                item.setData(0, _PATH_ROLE, curr_path)
-                item.setData(0, _SEGMENTS_ROLE, curr_segments)
-                item.setData(0, _TYPE_KIND_ROLE, type_kind)
-                if not isinstance(v, (dict, list)):
-                    item.setData(0, _SCALAR_VALUE_ROLE, v)
-                self._apply_item_type_color(item, type_kind, dark)
-                self._all_items.append(item)
-                if isinstance(v, (dict, list)) and len(v) > 0:
-                    if depth + 1 >= self.lazy_expand_depth:
-                        self._attach_lazy_placeholder(item, v, depth + 1, curr_path, curr_segments)
-                    else:
-                        self._build_tree(v, item, depth + 1, curr_path, curr_segments)
-        elif isinstance(data, list):
-            total_elems = len(data)
-            for i, v in enumerate(data):
-                if i >= max_preview_items or len(self._all_items) >= max_tree_nodes:
-                    remaining = total_elems - i
-                    if remaining > 0:
-                        self._add_truncation_item(parent_item, remaining)
-                    self._truncated = True
-                    return
-                curr_path = f"{path}[{i}]"
-                curr_segments = segments + (i,)
-                type_lbl = _get_type_label(v)
-                type_kind = get_type_kind(v)
-                val_str = "" if isinstance(v, (dict, list)) else ("null" if v is None else str(v))
-                item = QTreeWidgetItem(parent_item, [f"[{i}]", val_str, type_lbl])
-                item.setData(0, _PATH_ROLE, curr_path)
-                item.setData(0, _SEGMENTS_ROLE, curr_segments)
-                item.setData(0, _TYPE_KIND_ROLE, type_kind)
-                if not isinstance(v, (dict, list)):
-                    item.setData(0, _SCALAR_VALUE_ROLE, v)
-                self._apply_item_type_color(item, type_kind, dark)
-                self._all_items.append(item)
-                if isinstance(v, (dict, list)) and len(v) > 0:
-                    if depth + 1 >= self.lazy_expand_depth:
-                        self._attach_lazy_placeholder(item, v, depth + 1, curr_path, curr_segments)
-                    else:
-                        self._build_tree(v, item, depth + 1, curr_path, curr_segments)
-        else:
-            type_kind = get_type_kind(data)
-            val_str = "null" if data is None else str(data)
-            item = QTreeWidgetItem(parent_item, ["", val_str, _get_type_label(data)])
-            item.setData(0, _PATH_ROLE, path)
+        for index, (title, value, segments) in enumerate(nodes):
+            if index >= self.MAX_PREVIEW_ITEMS or len(self._all_items) >= self.MAX_TREE_NODES:
+                self._add_truncation_item(parent_item, (total or self._top_level_count()) - index)
+                self._truncated = True
+                return
+            container = isinstance(value, (dict, list))
+            kind = get_type_kind(value)
+            text = "" if container else "null" if value is None else str(value)
+            item = QTreeWidgetItem(parent_item, [title, text, get_type_label(value)])
             item.setData(0, _SEGMENTS_ROLE, segments)
-            item.setData(0, _TYPE_KIND_ROLE, type_kind)
-            item.setData(0, _SCALAR_VALUE_ROLE, data)
-            self._apply_item_type_color(item, type_kind, dark)
+            item.setData(0, _TYPE_KIND_ROLE, kind)
+            if not container:
+                item.setData(0, _SCALAR_VALUE_ROLE, value)
+            self._apply_item_type_color(item, kind, dark)
             self._all_items.append(item)
+            if container and value:
+                if depth + 1 >= self.lazy_expand_depth:
+                    self._attach_lazy_placeholder(item, value, depth + 1, segments)
+                else:
+                    self._add_nodes(item, self._child_nodes(self._children_of(value), segments), depth + 1, len(value))
+
+    def _top_level_count(self) -> int:
+        if self._tree_is_partial:
+            return self._last_filter_match_count
+        return len(self._data) if isinstance(self._data, (dict, list)) else 1
+
+    # ------------------------------------------------------------------
+    # Filter: words to search for, or a JSONPath / jq expression
+    # ------------------------------------------------------------------
 
     def _apply_filter(self) -> None:
-        query = self.filter_edit.text().strip().lower()
-        if not query:
-            self._last_filter_match_count = 0
-            self.filter_count_label.setText("")
-            self.filter_count_label.hide()
-            for item in self._all_items:
-                item.setHidden(False)
+        text = self.filter_edit.text().strip()
+        self._filter_job.cancel()
+        self._show_query_error(None)
+        if self._is_raw_view:
             return
+        if not text:
+            self._clear_filter()
+            return
+        if is_query(text):
+            try:
+                self._run_query(text)
+            except QueryError as error:
+                self._show_query_error(error)
+            return
+        if not self.btn_table.isChecked():
+            self._restore_tree()
+            self._filter_tree(text.lower())
+            return
+        self._restore_table()
+        records, needle = self.table.records, text.lower()
 
+        def show(rows: array) -> None:
+            self.table.set_filter(rows)
+            self._show_match_count(len(rows))
+
+        self._run_filter(lambda check: records.search(needle, check), show)
+
+    def _clear_filter(self) -> None:
+        self._last_filter_match_count = 0
+        self.filter_count_label.setText("")
+        self.filter_count_label.hide()
+        if self.btn_table.isChecked():
+            self._restore_table()
+            self.table.set_filter(None)
+            self.view_stack.setCurrentIndex(_TABLE)
+            return
+        self.view_stack.setCurrentIndex(_TREE)
+        if self._records is None:
+            self._restore_tree()
+        for item in self._all_items:
+            item.setHidden(False)
+
+    def _restore_table(self) -> None:
+        """Show the records again after an expression returned other values."""
+        if not self._table_has_hits:
+            return
+        self._table_has_hits = False
+        if self._records is not None:
+            self.table.set_records(self._records, self._columns)
+        elif self._table_path is not None:
+            records = self._value_at(self._table_path)
+            self.table.set_records(ListRecords(records), record_columns(iter(records)))
+
+    def _run_filter(self, work: Callable[[Callable[[], None]], Any], show: Callable[[Any], None]) -> None:
+        """Run *work* at once for small files and on a worker for others."""
+        try:
+            small = os.path.getsize(self.filepath) < self.async_parse_threshold
+        except OSError:
+            small = True
+        if small:
+            show(work(lambda: None))
+            return
+        self.filter_count_label.setText("…")
+        self.filter_count_label.show()
+        self._filter_job.start(lambda ctx: work(ctx.check), on_done=show, on_error=lambda _error: show([]))
+
+    def _run_query(self, text: str) -> None:
+        query = parse_query(text)
+        in_table = self.btn_table.isChecked()
+        if in_table or self._records is not None:
+            if not in_table:  # one record is open; results belong in the table
+                self.btn_table.setChecked(True)
+                self._update_view_buttons()
+            self._restore_table()
+            records = self.table.records
+
+            def find(check: Callable[[], None]) -> list[Hit]:
+                picked = query.rows(len(records))
+                rows = None if len(picked) == len(records) else picked
+                hits: list[Hit] = []
+                for path, value in query.run_records(records.walk(rows, check)):
+                    hits.append((path, None if len(path) == 1 else value))  # records stay in the file
+                    if len(hits) >= MAX_HITS * (10 if len(path) == 1 else 1):
+                        break
+                return hits
+
+            self._run_filter(find, self._show_hits_in_table)
+            return
+        data = self._data
+
+        def run(check: Callable[[], None]) -> list[Hit]:
+            hits = []
+            for hit in query.run(data):
+                check()
+                hits.append(hit)
+                if len(hits) >= MAX_HITS:
+                    break
+            return hits
+
+        def show(hits: list[Hit]) -> None:
+            self._show_match_count(len(hits))
+            self._tree_is_partial = True
+            name = format_xpath if self._data_format == "xml" else format_jsonpath
+            self._fill_tree((name(path), value, path) for path, value in hits)
+
+        self._run_filter(run, show)
+
+    def _show_hits_in_table(self, hits: list[Hit]) -> None:
+        self._show_match_count(len(hits))
+        if all(len(path) == 1 for path, _value in hits):
+            self.table.set_filter(array("Q", (int(path[0]) for path, _value in hits)))
+            return
+        values = [value for _path, value in hits]
+        self._table_has_hits = True
+        self.table.set_records(ListRecords(values), record_columns(iter(values)))
+
+    def _show_match_count(self, count: int) -> None:
+        self._last_filter_match_count = count
+        self.filter_count_label.setText(safe_tr("%d matches", count))
+        self.filter_count_label.show()
+        page = _TABLE if self.btn_table.isChecked() else _TREE
+        self.view_stack.setCurrentIndex(page if count else _NOTHING)
+
+    def _show_query_error(self, error: Optional[QueryError]) -> None:
+        message = safe_tr("Syntax error at character %d", error.position) if error is not None else ""
+        self.filter_edit.setStyleSheet(ERROR_STYLE if message else "")
+        self.filter_edit.setToolTip(message or "$.items[*].name\n.items[] | select(.price < 10) | .name\n.price < 10")
+        if message:
+            self.filter_count_label.setText(message)
+            self.filter_count_label.show()
+
+    def _filter_tree(self, query: str) -> None:
         self._materialize_all_lazy_nodes()
         match_count = 0
 
@@ -944,24 +1347,14 @@ class DataPanel(BaseViewerPanel):
             nonlocal match_count
             if item.data(0, _LAZY_SENTINEL_ROLE):
                 return False
-            k = item.text(0).lower()
-            v = item.text(1).lower()
-            t = item.text(2).lower()
-            self_match = (query in k) or (query in v) or (query in t)
+            self_match = any(query in item.text(column).lower() for column in range(3))
             if self_match and not item.data(0, _TRUNCATION_ITEM_ROLE):
                 match_count += 1
-
-            child_matched = False
-            for i in range(item.childCount()):
-                child = item.child(i)
-                if check_item(child):
-                    child_matched = True
-
-            visible = self_match or child_matched
-            item.setHidden(not visible)
-            if child_matched:
+            child_matches = [check_item(item.child(i)) for i in range(item.childCount())]
+            item.setHidden(not (self_match or any(child_matches)))
+            if any(child_matches):
                 item.setExpanded(True)
-            return visible
+            return self_match or any(child_matches)
 
         updates_enabled = self.tree.updatesEnabled()
         self.tree.setUpdatesEnabled(False)
@@ -971,12 +1364,13 @@ class DataPanel(BaseViewerPanel):
                 check_item(root.child(i))
         finally:
             self.tree.setUpdatesEnabled(updates_enabled)
-
-        self._last_filter_match_count = match_count
-        self.filter_count_label.setText(safe_tr("%d matches", match_count))
-        self.filter_count_label.show()
+        self._show_match_count(match_count)
 
     def _update_summary_label(self) -> None:
+        if self._records is not None or self.btn_table.isChecked():
+            busy = "…" if self._parse_job.is_running or self.table.is_busy else ""
+            self.summary_label.setText(safe_tr("%d rows", len(self._records or self.table.records)) + busy)
+            return
         if self._total_nodes > 0 or (self._is_loaded and not self.error_banner.isVisible()):
             self.summary_label.setText(safe_tr("%d items", self._total_nodes))
         else:
@@ -986,6 +1380,8 @@ class DataPanel(BaseViewerPanel):
         super().cleanup()
         self._load_generation += 1
         self._retire_parse_worker()
+        self._is_raw_view = False
+        self._reset_data()
         self._disconnect_theme_signal()
         self.filter_edit.clear()
         self.filter_count_label.setText("")
@@ -1010,7 +1406,9 @@ class DataPanel(BaseViewerPanel):
         self.filter_edit.setPlaceholderText(filter_holder)
         self.btn_expand_all.setText(tr("Expand All"))
         self.btn_collapse_all.setText(tr("Collapse All"))
-        self.btn_toggle_view.setText(tr("Tree View") if self._is_raw_view else tr("Raw Source"))
+        self.btn_minify.setText(tr("Minify"))
+        self.nothing_label.setText(tr("No matches"))
+        self._update_view_buttons()
         self.btn_toggle_view.setToolTip(
             tr("Toggle between structured Tree View and formatted Raw Source")
         )

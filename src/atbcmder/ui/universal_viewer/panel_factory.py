@@ -14,6 +14,7 @@ from atbcmder.core import office_bridge
 from atbcmder.core.file_type_registry import (
     PanelId,
     ViewerResolution,
+    UNCAPPED_EXTENSIONS,
     max_render_size,
     panel_for_extension,
     resolve_viewer_panel,
@@ -82,6 +83,8 @@ def panel_class_for_extension(ext: str) -> type[BaseViewerPanel]:
 
 def apply_size_cap(cls: type[BaseViewerPanel], panel_id: PanelId, filepath: str) -> type[BaseViewerPanel]:
     """Swap *cls* for TextPanel when *filepath* exceeds the panel's render cap."""
+    if os.path.splitext(filepath)[1].lower() in UNCAPPED_EXTENSIONS:
+        return cls
     limit = getattr(cls, "MAX_RENDER_SIZE", None) or max_render_size(panel_id)
     if limit is not None:
         try:

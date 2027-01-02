@@ -399,6 +399,12 @@ class ViewerStatusBar(QWidget):
         else:
             self.pos_label.setText(safe_tr("Ln %d, Col %d", self._current_line, self._current_col))
 
+    def update_hex_position(self, offset: int, selected_bytes: int = 0) -> None:
+        """Show the byte offset of the cursor and the number of selected bytes."""
+        self.pos_label.setText(f"0x{offset:08X} ({offset:,})")
+        self.sel_label.setText(_format_size(selected_bytes) if selected_bytes else "")
+        self.sel_label.setVisible(selected_bytes > 0)
+
     def update_selection(self, char_count: int, byte_count: int = 0) -> None:
         """Update selection statistics (character count and byte size)."""
         self._char_count = max(0, char_count)

@@ -177,7 +177,7 @@ def test_text_panel_hex_mode_toggle(tmp_path, qtbot):
     panel.show()
     panel.load(str(f))
     # Auto-detects null bytes -> hex mode
-    qtbot.waitUntil(lambda: "00000000" in panel.code_viewer.toPlainText(), timeout=DEFAULT_VIEWER_TIMEOUT)
+    qtbot.waitUntil(lambda: "00000000" in panel.hex_view.visible_text(), timeout=DEFAULT_VIEWER_TIMEOUT)
     assert panel._hex_mode is True
 
     # Toggle back to plain text mode
@@ -186,7 +186,7 @@ def test_text_panel_hex_mode_toggle(tmp_path, qtbot):
 
     # Toggle back to hex mode
     panel.toggle_hex_mode(True)
-    qtbot.waitUntil(lambda: panel._hex_mode and "00000000" in panel.code_viewer.toPlainText(), timeout=DEFAULT_VIEWER_TIMEOUT)
+    qtbot.waitUntil(lambda: panel._hex_mode and "00000000" in panel.hex_view.visible_text(), timeout=DEFAULT_VIEWER_TIMEOUT)
 
     panel.cleanup()
 

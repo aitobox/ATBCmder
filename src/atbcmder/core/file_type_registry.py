@@ -227,6 +227,9 @@ KNOWN_BINARY_EXTENSIONS: frozenset[str] = frozenset({
     ".eot",
 })
 
+#: Read piece by piece, so these have no size limit.
+UNCAPPED_EXTENSIONS: frozenset[str] = frozenset({".jsonl", ".ndjson"})
+
 # Size caps for panels that hold the whole parsed file in memory; larger files fall
 # back to TextPanel, which loads in chunks. Panels take their cap from this table.
 MAX_RENDER_SIZE: dict[PanelId, int] = {

@@ -105,7 +105,7 @@ def test_hex_mode_hides_line_numbers_shows_inspector_and_goto_offset(
     assert panel.code_viewer.line_numbers_visible is True
 
     panel.load(str(bin_file), hex_mode=True)
-    qtbot.waitUntil(lambda: "00000000" in panel.code_viewer.toPlainText(), timeout=TIMEOUT_MS)
+    qtbot.waitUntil(lambda: "00000000" in panel.hex_view.visible_text(), timeout=TIMEOUT_MS)
 
     assert panel.code_viewer.line_numbers_visible is False
     assert panel.hex_inspector.isVisible() is True
